@@ -1,0 +1,98 @@
+# The services page. Names, "when it fits", formats and summaries come from
+# home.yml (services:), so the homepage and this page cannot drift. This file
+# holds only the longer detail, keyed by service name. Each offer's email
+# opens a prefilled message, like the contact page's cards (drafts, for the
+# owner to adjust).
+intro: >-
+  Where teams usually start with me. They often overlap, and you can bring me
+  something that fits none of them. Each starts from your code and how your
+  team actually works, not from a slide deck.
+
+details:
+  Build:
+    get:
+      - A senior engineer who owns the work from spec to production, without a full-time hire.
+      - Features built the way your codebase already works, with tests and a clean hand-over.
+      - "AI features where they help your product: grounded in your data, with structured outputs and evals."
+    email:
+      label: Email about a build
+      subject: A build for our team
+      body: ["What we are building:", "Our stack:", "When we would like to start:"]
+  # The agent's drafts from the owner's message of 2026-11-22, for him to adjust.
+  Production:
+    get:
+      - "A system that runs in production: tested, observable, deployed through CI/CD, with the cases the demo skipped handled."
+      - An architecture your team can keep building on, with its decisions written down and its rules checked in CI.
+      - "A codebase set up AI-native: agents work from specs and architecture rules, so extending it stays fast and reliable."
+      - A hand-over your engineers can run and extend without me.
+    email:
+      label: Email about your proof of concept
+      subject: From proof of concept to production
+      body: ["What the proof of concept does:", "What it is built with:", "What production means for us:"]
+  Lead:
+    get:
+      - Technical direction and architecture decisions, written down so the team can follow them.
+      - "Delivery that holds: planning, priorities and unblocking, together with product."
+      - Support for your engineers, and help hiring the people you need next.
+    email:
+      label: Email about leading your team
+      subject: A technical lead for our team
+      body: ["The team and its size:", "What needs direction:", "How much of my time you need:"]
+  Review:
+    # The written review, part by part, in the order it is read. Built from
+    # the earlier "What you get" lines; nothing added.
+    delivers:
+      title: What the review delivers
+      parts:
+        - { name: Where you stand, text: "A read of your codebase, your architecture and how your team works with it." }
+        - { name: What holds, text: "The parts that will carry you as you grow." }
+        - { name: What will break, text: "What will break as you grow, and where the risk sits." }
+        - { name: What to fix first, text: "A prioritised plan, in order, which your team can act on." }
+    email:
+      label: Email about a review
+      subject: An architecture review
+      body: ["Our product and stack:", "What worries us about it:", "Any deadline:"]
+  AI-native:
+    get:
+      - "A knowledge base your people and agents both work from: specs, decisions and architecture rules, across your whole development lifecycle."
+      - Coding agents set up for your codebase, with guardrails they cannot bypass and architecture rules checked in CI.
+      - "AI features in your product that hold up in production: grounded in your data, with structured outputs, evals and observability."
+      - "Set up with the tools I build: enola and its gems today, tabula, taha and the empty-shell repository they ship in as they open, and taught to your team, with enola-guides as the reference."
+    outcome: Your team ends up with a working setup in its own repositories, and knows how to keep it running.
+    email:
+      label: Email about going AI-native
+      subject: Making our team AI-native
+      body: ["What we build:", "How we use AI today:", "What we would like to change:"]
+
+  Rails:
+    get:
+      - "Older apps kept healthy and current: maintenance, upgrades in steps your team can ship, refactoring back to Rails conventions, or a rewrite done piece by piece."
+      - "Faster pages and job queues, CI/CD your team trusts, trunk-based development and feature flags, and team processes that let work flow."
+      - "Features owned end to end, AI features included, from the idea to running them."
+      - "A call, a day in your code, or a few hours a month as your team's Rails advisor, with notes or a written plan your team can act on."
+    more: { label: Rails consulting in detail, url: /rails/ }
+    email:
+      label: Email about your Rails app
+      subject: A Rails consultation
+      body: ["Our app, and its Rails and Ruby versions:", "What slows us down:", "A call, a day, or ongoing:"]
+
+steps:
+  title: How it works.
+  items:
+    - { step: Get in touch, text: "A few lines about your team and what you are trying to do." }
+    - { step: A short call, text: "We talk it through, and I tell you honestly whether I can help." }
+    - { step: A scoped proposal, text: "Clear deliverables, a format and a timeline, in writing." }
+    - { step: The work, text: "I get to work, and keep you posted on what changed and what is next." }
+  # On site only in and around Vienna (owner, 2026-10-29; was the DACH region).
+  where: Remote in Europe and beyond, on site in and around Vienna.
+
+# The recommendations say why; the page's own claim stays one line. The
+# quotes are the homepage's (home.yml testimonials), in the same order.
+why:
+  title: Why teams bring me in.
+  text: I build and I lead, and the tools I teach are ones I work on myself.
+  link: { label: See the work behind this, url: /work/ }
+
+closing:
+  title: Tell me what you are trying to do.
+  text: A few lines is enough. I will tell you honestly whether I can help, and how.

@@ -1,0 +1,498 @@
+# Everything the homepage says. Edit the words here; the layout reads them.
+# A list left empty hides its section.
+
+# The caption beside the portrait in the first screen.
+person:
+  # One form everywhere, as on the CV and the LinkedIn headline.
+  role: Staff Engineer
+
+# Under every post and note: the portrait, the name, this sentence and the
+# links to About and Contact (owner, 2026-11-23). The sentence is the hero's
+# lead with the city added: the agent's draft, for the owner to adjust.
+byline:
+  text: I make software for a living, in Vienna.
+
+hero:
+  # A greeting, simple and personal: who I am and how I could help (owner,
+  # 2026-11-21; was "Ten years of taking software from idea to production.").
+  # The share card and the LinkedIn and X headers carry the same greeting.
+  title: Hi, I’m Muhamed.
+  # The words of the title drawn with the highlighter. Must appear in the title exactly.
+  highlight: Muhamed
+  # Plain and personal, with the owner's own "from deciding what to build
+  # ..." and "one layer up" sentences in the middle. No stack named, so it
+  # does not read as Rails-only (owner, 2026-11-21). Tuzla and Vienna are on
+  # About, and Vienna in the line under the buttons; the lead is just what he
+  # does (owner, 2026-11-21). How I help is the link below it and the
+  # services section.
+  # lead: the first sentence, set apart in ink. rows: the rest, one sentence
+  # a row, each with a link to where the page shows it (owner, 2026-11-22;
+  # one paragraph until then). The sentences are unchanged.
+  lead: >-
+    I make software for a living.
+  rows:
+    - text: >-
+        For ten years that has meant everything from deciding what to build to
+        running it in production, anywhere in the stack, and leading teams
+        along the way.
+      link: { label: Work, url: /work/ }
+    - text: >-
+        These days I also work one layer up, with agents writing the code, and
+        build open-source tools that keep it reliable.
+      link: { label: Tools, url: "#h-tools" }
+  # Teams bring me in through my company; no job-seeking line (owner, 2026-10-21).
+  # Where I work; the company's name is on Contact, the CV and the imprint.
+  # Europe and beyond: clients outside Europe too (owner, 2026-10-29).
+  availability: >-
+    Based in Vienna, working remotely in Europe and beyond.
+  primary: { label: Get in touch, url: /contact/ }
+  cv: { label: View my CV, url: /cv/ }
+  secondary: { label: See how I can help, url: "#services" }
+
+# Things the owner made. Link when public; mark private when not.
+side_projects:
+  - id: usput
+    name: Usput.ba
+    note: AI Engineer, my own product
+    logo: /images/logos/usput.webp
+    url: https://usput.ba
+    link_label: Visit usput.ba
+    profile: /projects/usput/
+    text: >-
+      A travel guide to Bosnia and Herzegovina with curated locations,
+      experiences and audio tours, on Rails 8 with Hotwire, Solid Queue and
+      Kamal, and AI content grounded in real places.
+  - id: treasurehunt
+    name: hunt.rubyconf.at
+    note: Built for RubyConf Austria 2026 · open source
+    url: https://hunt.rubyconf.at
+    link_label: Visit hunt.rubyconf.at
+    profile: /projects/treasure-hunt/
+    text: >-
+      A location-based treasure hunt built for RubyConf Austria 2026: GPS
+      proximity checks for each clue, team play, hints on cooldowns and live
+      leaderboards, as an installable Rails 8.1 web app with an offline fallback.
+      Now open source as <a href="https://github.com/Ruby-Austria/treasure_hunt">treasure_hunt</a>,
+      ready for any conference organiser to rebrand and self-host.
+
+# What I work with, AI first. An icon names a file in images/stack/ (Simple
+# Icons, CC0); no icon shows a plain label.
+stack:
+  - group: What I build
+    items:
+      - { name: RAG }
+      - { name: LLM pipelines }
+      - { name: LLM evaluation }
+      - { name: Structured outputs }
+      - { name: Spec-driven development }
+      - { name: Agent guardrails }
+      - { name: Harness extensions }
+      - { name: Prompt-injection screening }
+      - { name: Knowledge graphs }
+      - { name: Data pipelines }
+  - group: AI and agents
+    items:
+      - { name: Claude, icon: claude }
+      - { name: OpenAI, icon: openai }
+      - { name: Gemini, icon: googlegemini }
+      - { name: RubyLLM }
+      - { name: MCP, icon: modelcontextprotocol }
+      - { name: Langfuse }
+      - { name: pgvector }
+      - { name: Microsoft Foundry }
+      - { name: FalkorDB }
+  - group: Languages
+    items:
+      - { name: Ruby, icon: ruby }
+      - { name: Go, icon: go }
+      - { name: Rust, icon: rust }
+      - { name: TypeScript, icon: typescript }
+      - { name: Python, icon: python }
+      - { name: JavaScript, icon: javascript }
+      - { name: C++, icon: cplusplus }
+  - group: Frameworks and data
+    items:
+      - { name: Ruby on Rails, icon: rubyonrails }
+      - { name: Sidekiq, icon: sidekiq }
+      - { name: Ember.js, icon: emberdotjs }
+      - { name: React, icon: react }
+      - { name: Vue.js, icon: vuedotjs }
+      - { name: Hotwire }
+      - { name: Node.js }
+      - { name: Redis }
+      - { name: PostgreSQL, icon: postgresql }
+      - { name: MySQL, icon: mysql }
+      - { name: DuckDB, icon: duckdb }
+      - { name: Microsoft Fabric }
+      - { name: PySpark }
+  - group: Infrastructure
+    items:
+      - { name: Docker, icon: docker }
+      - { name: Kubernetes, icon: kubernetes }
+      - { name: Helm, icon: helm }
+      - { name: Google Cloud, icon: googlecloud }
+      - { name: Azure }
+      - { name: CI/CD }
+      - { name: Kamal }
+
+# Show marked placeholders for the quotes that do not exist yet.
+# Turn this off before publishing: a placeholder is a gap, not content.
+show_placeholders: false
+
+services:
+  - number: "01"
+    name: Build
+    fits: When you need a product or feature built.
+    format: Embedded, part-time or full-time
+    title: Hands-on product engineering
+    text: >-
+      I join your team as a senior engineer and build the product or feature
+      end to end, from spec to production.
+  # From proof of concept to production (owner, 2026-11-22: "someone that
+  # comes in when the PoC is done and makes everything production ready, AI
+  # first and AI native and maintainable, easy to extend reliably"). For any
+  # proof of concept; AI-native, the site's term, is how it is made ready.
+  # lead: on the homepage it has its own outlined row above the grid (his
+  # pick over a fifth card), with no line of proof in it: The consultancy
+  # engagement is not quoted there (owner, 2026-11-22); the Work page keeps
+  # its sentence. The name is his pick of three; fits, format, title and
+  # text are the agent's drafts from his message, for him to adjust.
+  - number: "02"
+    name: Production
+    lead: true
+    fits: When your proof of concept works and now has to run in production.
+    format: A short assessment, then hands-on
+    title: From proof of concept to production
+    text: >-
+      Your proof of concept proved the idea. I take it from there to
+      production: reliable, maintainable, and easy for your team and its
+      agents to extend.
+  - number: "03"
+    name: Lead
+    fits: When your team needs technical direction.
+    format: Fractional or interim
+    title: Technical lead for your team
+    text: >-
+      I lead your engineering team as a fractional or interim technical lead:
+      technical direction, architecture, delivery, and the people.
+  - number: "04"
+    name: Review
+    fits: When you want to know where your system stands.
+    format: Fixed scope, one to two weeks
+    title: Architecture review
+    text: >-
+      A short, fixed-scope look at your codebase and system: what holds, what
+      will break, and what to fix first.
+  - number: "05"
+    name: AI-native
+    fits: When you want your company to build with AI.
+    format: Workshops, then setup in your codebase
+    title: Make your company AI-native
+    text: >-
+      How you build and what you build. I set up a knowledge base your people
+      and agents work from, with architecture rules checked in CI, and build
+      AI features into your product that hold up in production, using
+      open-source tools I build and teach.
+  # band: on the homepage as its own band (_data/rails.yml), not in the grid
+  # of four; the full offer is /rails/.
+  - number: "06"
+    name: Rails
+    band: true
+    fits: When your Rails app needs an experienced Rubyist.
+    format: A call, a day, or ongoing advice
+    title: Ruby on Rails consulting
+    text: >-
+      A Rubyist since 2016 for your Rails app, old or new: maintenance and
+      upgrades, refactoring and rewrites, performance, CI/CD and continuous
+      delivery, and features owned end to end.
+
+services_more: { label: Services in detail, url: /services/ }
+
+# Headings and framing for the middle of the page.
+sections:
+  services:
+    # Where teams usually start, not a closed list (owner, 2026-10-21).
+    title: How I can help.
+    # The word under the hand-drawn stroke on the homepage (owner, 2026-11-23).
+    mark: help
+    intro: Where teams usually start with me. Something else in mind? Tell me about&nbsp;it.
+  work:
+    title: What teams bring me in for.
+    intro: Problems teams bring me in for, with the work that shows it. More detail is in my CV.
+  quotes:
+    title: What people I have worked with say.
+  tools:
+    title: I build the guardrails I teach.
+    mark: guardrails
+    # Two of the five rows are open today; the rest open soon (owner, 2026-11-22).
+    intro: The tools behind my workshops are ones I build or help build. enola and enola-guides are open source today, and empty-shell, tabula and taha open soon.
+  side:
+    title: Stuff I've made, mostly for fun.
+  work_page:
+    intro: >-
+      Ten years of shipping products and leading the teams behind them, for
+      startups and established product companies.
+  stack:
+    title: What I work with.
+    # The homepage shows the first two groups as one strip of pills, without
+    # an intro paragraph (owner, 2026-11-22); the rest is this line.
+    more: Plus Ruby, Rails, Python, Go, Rust, TypeScript, PostgreSQL, Azure, Kubernetes and more.
+    more_link: { label: Full stack on my CV, url: /cv/#cv-skills }
+
+# How every engagement runs, as three steps under the services. Empty: the
+# services page's How it works covers it (owner, 2026-09-29).
+approach: []
+
+# The work page, by capability. Proof points name no employer, no client and no
+# date, and link only to public work.
+# proof: what sits beside the claim (owner, 2026-11-22): a picture of a
+# product, real output, or a sentence from a recommendation on this site,
+# word for word (testimonials, by id). The small headings are the agent's
+# drafts, for the owner to adjust.
+capabilities:
+  - id: ai-in-production
+    title: AI features that hold up in production.
+    text: >-
+      You get AI features your customers can rely on: grounded in your data,
+      measured once they ship, and easy to improve.
+    proofs:
+      # No customer count (owner, 2026-10-26).
+      - Took AI features in a hiring product from the first pitch to rollout for every customer, and measured the results.
+      - Set up prompt management, evals and A/B experiments, so the team improved AI features with data instead of guesses.
+      - Run my own AI product, where I try new ideas on real users first.
+      - "Took an inherited proof of concept to stable production: data pipelines, knowledge graphs and agents that enrich and classify data, with observability for the pipelines and the agents."
+    proof:
+      kicker: Where I try it first
+      image: /images/projects/usput/home
+      alt: The homepage of Usput.ba
+      link: { label: "Usput.ba, my own AI product", url: /projects/usput/ }
+  - id: guardrails
+    title: Teams that use coding agents safely.
+    text: >-
+      You get a team that ships faster with AI agents, with specs, decisions
+      and architecture rules that keep the code in shape.
+    proofs:
+      - Built the open-source tools I teach with, used to keep agent-written code aligned with its specs and architecture.
+      - Set up spec-driven workflows where decisions are written down and checked against the code before it ships.
+      - Introduced AI-native delivery in a project team, and helped a client's engineers bring AI into their own development lifecycle.
+    # The output on enola's page (_projects/enola.md), cut to its first lines.
+    proof:
+      kicker: Real output, shortened
+      label: "$ enola check --fail-on=constraints ."
+      code: |
+        FAIL — 2 structural regressions introduced.
+        law: 1 rule · 2 breaches · none excused
+
+        OrderReportJob#perform -> OrdersController
+          app/jobs/order_report_job.rb:2
+      link: { label: enola, url: /projects/enola/ }
+  - id: one-model
+    title: Systems that stay simple as they grow.
+    text: >-
+      You get an architecture your team can keep building on: one clear model
+      of your data, and integrations that don't leak everywhere.
+    proofs:
+      - "Led the integration of two products after an acquisition: one frontend, one shared database, and the two stacks brought step by step closer."
+      - Brought data from 20+ outside systems into one model, so new integrations stopped costing new work elsewhere.
+      - Brought multiple data sources into one platform in a medallion architecture, with knowledge graphs on top.
+      - Designed a plans and permissions system that let product run billing experiments without developer time.
+    proof:
+      kicker: From the team
+      quote: He took on leading the technical direction and shaping the code, and his decisions held up as the project grew.
+      by: zlatko
+  - id: teams
+    title: Leading teams that deliver.
+    text: >-
+      You get a team that knows where it is going and ships on time.
+    proofs:
+      - Led around 30 engineers across 7 time zones through 150 percent growth, without missing a deadline.
+      - Led a startup's engineering team through its acquisition, leading by building.
+    proof:
+      kicker: From the team
+      quote: Muhamed single-handedly managed the team collaboration consisting of 7+ timezones.
+      by: hassan
+
+open_source:
+  # The family first (owner, 2026-11-22): empty-shell, then its parts enola,
+  # tabula and taha, in the order of 2026-10-22. The engine is called enola
+  # in public, never by the name of the owner's build, to credit the project
+  # (owner, 2026-11-22).
+  # family: where a tool sits in the diagram on the homepage, /projects/ and
+  # /work/ (owner, 2026-11-22): shell is the box, part a cell inside it with
+  # its label, method the row under it. short is its line there; the labels
+  # and lines are the agent's drafts from the owner's own text (the note
+  # "tabula, taha and enola: memory, hands and eyes"), for him to adjust.
+  - name: empty-shell
+    family: shell
+    short: Starts a project with an agent from one repository, with the rules, the checks, and three tools set up to work together.
+    role: A starting repository · coming soon
+    url: ""
+    profile: /projects/empty-shell/
+    thumb: /images/projects/empty-shell/thumb
+    outcome: Starts a project with an agent from one repository, with the rules, the checks, and enola, tabula and taha set up to work together.
+    text: >-
+      A starting repository for a project run with an agent: the rules it
+      works by, the hooks and checks that hold them, and an empty wiki for
+      what the project learns and decides. Three tools ship inside it, built
+      to work together: enola reads the code into one architecture graph;
+      tabula holds the pages and judges the work; taha runs the agent inside
+      a mandate.
+  - name: enola
+    family: part
+    part: The eyes
+    short: Reads the code into one architecture graph, and catches drift in CI.
+    role: Core contributor
+    url: https://github.com/enola-labs/enola
+    profile: /projects/enola/
+    outcome: Catches architecture drift in CI, so agent-written code keeps to the rules your team agreed on.
+    text: >-
+      Architectural regression testing for AI-assisted development. I built the
+      constraints program: architectural laws declared over the code graph,
+      checked deterministically in CI, with a Ruby DSL, and the gems that bring
+      it to Rails teams, enola-guides among them.
+  - name: tabula
+    family: part
+    part: The memory
+    short: Holds what the project decided, and judges finished work against it.
+    role: In private development · coming soon
+    url: ""
+    profile: /projects/tabula/
+    thumb: /images/projects/tabula/thumb
+    outcome: Understand a system you inherited, write down what it should become, and hold every agent to it.
+    text: >-
+      A single Rust tool that keeps a project's memory, decisions and contract
+      as plain files git carries. Agents claim work on leases, every act is
+      journaled, and finished work is judged against its stated outcomes by
+      something other than the agent that did it. Steps that belong to a
+      person are refused to the agent.
+  - name: taha
+    family: part
+    part: The hands
+    short: Runs the agent unattended inside a mandate, and brings back checked work.
+    role: The tabula harness · coming soon
+    url: ""
+    profile: /projects/taha/
+    thumb: /images/projects/taha/thumb
+    outcome: Lets a coding agent work unattended inside a mandate and come back with finished, checked work you can trust.
+    text: >-
+      A durable host on pi and Pi Durable: a killed run resumes without
+      repeating anything. tabula holds the intent, the journal and the gates;
+      every outward act is journaled first, pull requests stay drafts unless
+      you grant a merge on your own private repository, and the agent's shell
+      holds no credentials.
+  - name: enola-guides
+    family: method
+    # The label over its row in the diagram: the agent's draft (2026-11-23).
+    part: The method
+    short: "The method, written down: shows a team how to work this way, with decisions anchored to code, laws in CI, and agents that read before they write."
+    role: Author and maintainer
+    url: https://github.com/misabegovic/enola-guides
+    profile: /projects/enola-guides/
+    outcome: Shows a team how to work this way, with decisions anchored to code, laws in CI, and agents that read before they write.
+    text: >-
+      Guides to enola for Rails, Ember, Python, TypeScript, Go and Rust, with a
+      catalogue of 26 architecture laws, worked examples, agent skills and
+      hooks, as one command in every package manager. Ten releases since
+      August 2026.
+
+# Real, attributed and permitted quotes only. Entries marked placeholder show
+# only while show_placeholders is on; replace each with a real quote (and drop
+# the placeholder line) as people agree to be quoted.
+testimonials:
+  # avatar: a photo path under /images/testimonials/, only with the person's consent;
+  # without one, the card shows their initials.
+  # Recommendation received 2026-09-28, pasted by the owner.
+  - id: zlatko
+    quote: >-
+      Muhamed leads by doing. When we hit a hard problem, he didn't start with
+      a long discussion. He wrote the code, showed it working, and then we
+      talked. That habit moved the team forward more than once.
+    full: >-
+      I worked with Muhamed on the same team for a year, and he quickly became
+      one of the people I relied on most. Muhamed leads by doing. When we hit a
+      hard problem, he didn't start with a long discussion. He wrote the code,
+      showed it working, and then we talked. That habit moved the team forward
+      more than once. He is a strong Ruby on Rails engineer and a natural
+      architect. He took on leading the technical direction and shaping the
+      code, and his decisions held up as the project grew. No challenge was too
+      big or too unfamiliar for him. He is resourceful and knowledgeable, and
+      when the answer wasn't obvious, he knew where to look. He is precise and
+      professional, and he holds a high bar. He is also direct. When something
+      wasn't good enough, he said so plainly, even when that was hard to hear.
+      It was always about the work and never about the person, and it made
+      both our code and our team better. I would gladly work with Muhamed
+      again, and I recommend him to any team that needs a Rails engineer who
+      can lead.
+    name: Zlatko Alomerovic
+    url: https://www.linkedin.com/in/zlatkoalomerovic/
+    initials: ZA
+    avatar: /images/testimonials/zlatko.webp
+    role: Worked on Muhamed's team for a year
+  # LinkedIn recommendation, 2021-07-20. quote is the short version shown
+  # first; full is the whole text, behind "Read the full recommendation".
+  - id: hassan
+    quote: >-
+      Muhamed is one of the most amazing professionals I have ever worked with.
+      He is extremely talented, dependable, and disciplined. … I would strongly
+      recommend Muhamed and would love to work with him again.
+    full: >-
+      Muhamed is one of the most amazing professionals I have ever worked with.
+      He is extremely talented, dependable, and disciplined. Moreover, he is
+      always willing to push himself beyond limits to make a product
+      successful. With Muhamed's excellent communication and engineering
+      management skills everything is possible. At Experfy, Muhamed
+      single-handedly managed the team collaboration consisting of 7+
+      timezones. He has a vast reservoir of talent - enabling him to lead
+      Backend, Frontend, and DevOps teams with flying colors. In design
+      thinking sessions, Muhamed played a vital role with his powerful insight
+      about the product roadmap and technical knowledge. As an engineering
+      manager, he always backed his team with full support. In addition to
+      these Muhamed conducted extremely high-yielding Sprint retrospectives. He
+      was always willing to go the extra mile to increase productivity and
+      eliminate blockers. I would strongly recommend Muhamed and would love to
+      work with him again.
+    name: Hassan Akbar
+    initials: HA
+    avatar: /images/testimonials/hassan-avatar.webp
+    url: https://www.linkedin.com/in/hassanakbar/
+    role: Worked with Muhamed at Experfy, 2021
+  # Recommendation received 2026-10-01, pasted by the owner. Photo is his
+  # published avatar from hansschnedlitz.com.
+  - id: hans
+    quote: >-
+      The word that best describes Muhamed is "visionary". … I would gladly
+      work with him again. I have merely learned to be careful when he begins
+      a sentence with, "I have an idea."
+    full: >-
+      The word that best describes Muhamed is "visionary". I had the pleasure
+      of co-organising RubyConf Austria with him. For more than a year, I
+      watched Muhamed take ideas that sounded wildly unreasonable and somehow
+      make them a reality. His standard response was: "Don't worry about it.
+      It's going to be fine. We'll deal with it." When things went wrong,
+      Muhamed stayed calm, made a decision and got moving. He expected a great
+      deal from himself while remaining patient and generous with everyone
+      around him. His enthusiasm pushed the whole team to aim higher, and he
+      was genuinely fun to work with. Muhamed is a kind and capable leader. I
+      would gladly work with him again. I have merely learned to be careful
+      when he begins a sentence with, "I have an idea."
+    name: Hans Schnedlitz
+    initials: HS
+    avatar: /images/testimonials/hans.webp
+    url: https://www.hansschnedlitz.com/
+    role: Co-organised RubyConf Austria with Muhamed
+
+# The band that ends every page (_includes/closing.html): two ways to start
+# working together, the open conversation and the small fixed-scope first
+# step, then the plain address. No hiring path (owner, 2026-10-21).
+closing:
+  help:
+    title: Building something?
+    text: Tell me what you are building, and I will tell you honestly whether I can help.
+    cta: Get in touch
+    url: /contact/#team
+  review:
+    title: Want a second opinion?
+    text: Start with an architecture review. Fixed scope, one to two weeks, and a plan your team can act on.
+    cta: About the review
+    url: /services/#review
+  email: info@muhamed.at

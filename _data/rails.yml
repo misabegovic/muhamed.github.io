@@ -1,0 +1,86 @@
+# The Rails offer: the /rails/ page and the band under the services on the
+# homepage. The name, format and summary are the Rails entry in home.yml
+# (services:); the email is in services.yml (details: Rails).
+
+kicker: Ruby on Rails consulting
+# Widened from "For Rails apps that outgrew their first design." when the
+# menu came to span the whole lifecycle (owner, 2026-10-26).
+title: Rails apps, from the first release to the tenth year.
+# The words of the title under the hand-drawn stroke, on /rails/ (owner, 2026-11-22: one stroke a page title).
+title_mark: tenth year
+# No customer counts for clients (owner, 2026-10-26: not too much bragging).
+lead: >-
+  I have written Ruby since 2016 and shipped Rails in production for most of
+  that time, in mature products with many teams on one codebase and in my own
+  products on Rails 8.
+
+# Why a Rubyist, in facts anyone can check.
+facts:
+  - { value: "2016", label: "writing Ruby since" }
+  - { value: "4 gems", label: "maintained on rubygems.org" }
+
+# What I do on Rails apps: the kinds of work buyers look for, in the owner's
+# terms (2026-10-26: "shipping behind feature flags, refactoring, rewrites,
+# maintenance of old Ruby/Rails projects... managing the entire lifecycle end
+# to end", then "introducing and optimizing processes... improving CI/CD
+# practices... continous delivery with trunk based deployments"). Ten since
+# 2026-11-22, when the owner added AI quality ("AI Quality, observability,
+# evaluations") and AI-native delivery and chose ten over merging items, so
+# the grid on /rails/ is two rows of five. No proof section (owner: "seems a
+# bit weak"); the facts and the recommendation carry it.
+work_title: What I do on Rails apps.
+work:
+  - name: Maintenance and upgrades
+    text: Keep an older Ruby or Rails app healthy and current, with upgrades in steps your team can ship, security fixes, and the bugs nobody has had time for.
+  # "Rails best practices" folded in here (owner, 2026-10-26).
+  - name: Refactoring
+    text: Untangle the parts every change has to touch and bring the code back to Rails conventions, so anyone on the team can find their way around, while features keep shipping.
+  - name: Rewrites
+    text: When a rewrite is the right call, done piece by piece beside the running app, not as a big bang.
+  - name: Performance
+    text: Slow pages and backed-up job queues, fixed in the order your users feel them.
+  - name: CI/CD and continuous delivery
+    text: Pipelines your team trusts, trunk-based development with small daily merges, and new work behind feature flags, switched off without a deploy.
+  - name: Team processes
+    text: Introduce and tune how your team plans, reviews and ships, so work flows instead of waiting.
+  # Was "End to end", which read oddly on its own (owner, 2026-10-26).
+  - name: New features, idea to production
+    text: "One person who owns a new feature or product through its whole lifecycle: the idea, the spec, the build, the rollout and running it."
+  - name: AI features
+    text: AI inside your Rails app, grounded in your data and measured with evals, without a second stack.
+  - name: "AI quality: evals and observability"
+    text: Evals that catch a regression before your users do, prompts managed and compared in experiments, and traces that show what the model did in production.
+  # "AI-native", the site's term, over "AI-first".
+  - name: AI-native delivery
+    text: Your Rails team shipping with coding agents, with decisions written down where agents read them, architecture rules checked in CI, and people in charge of what merges.
+
+# Ways to start, smallest first. Drafts for the owner: no prices, no capacity
+# promise (owner, 2026-10-26: always invite people to write).
+formats:
+  title: How we can work.
+  items:
+    - { name: A call, text: "One question, talked through with someone who has seen it before. You get my notes afterwards." }
+    - { name: A day in your code, text: "We work through the problem in your codebase together. You get a written plan your team can act on." }
+    - { name: Ongoing, text: "A few hours a month as your team's Rails advisor, for reviews, decisions and the hard parts." }
+  more: Bigger than that? I also build, lead teams and review architecture.
+  # The owner's words (2026-10-26): "I will let them know then... I can also
+  # recommend someone if I am not available".
+  booked: Write even if you are not sure the timing works. If I am booked, I will say so, and point you to someone good.
+
+community:
+  title: A Rubyist, in open source too.
+  items:
+    - "Maintain four Ruby gems, <a href=\"https://rubygems.org/gems/enola-rb\">enola-rb</a> for Rails teams among them, and open-sourced <a href=\"https://github.com/Ruby-Austria/treasure_hunt\">treasure_hunt</a>, a Rails 8.1 app."
+
+# From Zlatko's recommendation (home.yml testimonials: zlatko), word for word.
+quote:
+  by: zlatko
+  text: >-
+    He is a strong Ruby on Rails engineer and a natural architect. He took on
+    leading the technical direction and shaping the code, and his decisions
+    held up as the project grew. … I recommend him to any team that needs a
+    Rails engineer who can lead.
+
+closing:
+  title: Tell me about your Rails app.
+  text: A few lines is enough. If I am not the right person, or not free, I will tell you, and point you to someone who is.

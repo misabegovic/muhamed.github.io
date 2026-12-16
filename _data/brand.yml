@@ -1,0 +1,69 @@
+# Everything the brand kit says (/brand/ and its zip). Edit the words here; the
+# page and _plugins/brand_kit.rb read them. The facts in the bios come from
+# _pages/about.md and _data/home.yml; change them there first, then here.
+
+intro: >-
+  My photos, banners, colours, typeface and bios, for event pages, articles,
+  introductions or anything else. Take what you need.
+
+# Terms the owner chose (2026-10-23): free use, no credit asked.
+usage:
+  - Free to use for anything about me or my work, including talks, articles, event and podcast pages, and introductions. No credit needed.
+  - Crop and resize as you need. Please don't otherwise edit the photos.
+  - Don't use them in a way that suggests I endorse something I haven't.
+
+# The kit's zip, built from this file and brand/ on every site build.
+zip: muhamed-isabegovic-brand-kit.zip
+
+# Masters in brand/; .github/scripts/render-profile-images.py makes the
+# sizes and the round avatar from each. The first is the one the site shows.
+photos:
+  - id: amber
+    name: On amber
+    note: The current photo, used on this site and my profiles.
+  - id: original
+    name: Studio dark
+    note: The original studio portrait, for dark layouts.
+
+# Profile headers, rendered into images/social/ by
+# .github/scripts/render-social-images.js; the kit links them there.
+banners:
+  - { name: LinkedIn header, file: images/social/linkedin-header.png, width: 1584, height: 396, size: "1584 × 396 px", note: "The left third stays clear for the profile photo." }
+  - { name: X header, file: images/social/x-header.png, width: 1500, height: 500, size: "1500 × 500 px", note: "The left side stays clear for the profile photo." }
+
+# token: the site.css custom property the value must match (the build checks).
+colors:
+  - { name: Yellow, hex: "#ffd21f", token: --yellow, role: "Highlights, buttons, underlines" }
+  - { name: Ink, hex: "#141414", token: --ink, role: "Text and rules" }
+  - { name: Paper, hex: "#ffffff", token: --paper, role: "Background" }
+  - { name: Tint, hex: "#f3f3f1", token: --tint, role: "Panels" }
+  - { name: Ink 2, hex: "#474747", token: --ink-2, role: "Secondary text" }
+  - { name: Line, hex: "#e2e2de", token: --line, role: "Hairlines" }
+  - { name: Dark, hex: "#111111", token: --dark, role: "Footer and dark sections" }
+  - { name: Amber, hex: "#f5a623", role: "The portrait's backdrop, a gradient from #ffb93f to #e8920c" }
+
+font:
+  name: Schibsted Grotesk
+  url: https://fonts.google.com/specimen/Schibsted+Grotesk
+  license: SIL Open Font License, free for any use
+  use: Headings in ExtraBold (800) with tight tracking, text in Regular (400).
+
+# In the third person, for organisers and press. Plain sentences, no clients
+# named, nothing that dates them (owner, 2026-10-29).
+bios:
+  - id: short
+    name: Short
+    text: >-
+      Muhamed Isabegovic is a Staff Engineer, based in Vienna.
+  - id: medium
+    name: Medium
+    text: >-
+      Muhamed Isabegovic is a Staff Engineer, based in Vienna. He builds
+      open-source tools for teams that write code with AI agents.
+  - id: long
+    name: Long
+    text: >-
+      Muhamed Isabegovic is a Staff Engineer, based in Vienna. He has made
+      software from trading systems in C++ to SaaS products in Rails and AI
+      features, and led engineering teams along the way. He builds open-source
+      tools for teams that write code with AI agents.

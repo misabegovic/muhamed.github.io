@@ -1,0 +1,53 @@
+{%- comment -%}
+  Who the site is about, on every page, so a crawler or an agent that lands
+  anywhere learns the person, the offer and the contact in one read. Kept in
+  step with _data/home.yml.
+{%- endcomment -%}
+{%- assign h = site.data.home -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}/#person",
+  "name": "Muhamed Isabegovic",
+  "alternateName": "Muhamed Isabegović",
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}/images/profile.jpg",
+  "email": "mailto:info@muhamed.at",
+  "jobTitle": "Staff Engineer",
+  "description": "Staff Engineer, based in Vienna. He makes software and leads teams, builds open-source tools for teams that write code with AI agents, and works with teams through his own company.",
+  "homeLocation": { "@type": "Place", "name": "Vienna, Austria" },
+  "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "IPI Akademija Tuzla" }],
+  "worksFor": { "@type": "Organization", "name": "Isabegovic Muhamed e.U.", "url": "{{ site.url }}/" },
+  "hasOccupation": [
+    { "@type": "Occupation", "name": "Staff Engineer" },
+    { "@type": "Occupation", "name": "Senior Software Engineer" },
+    { "@type": "Occupation", "name": "Tech Lead" },
+    { "@type": "Occupation", "name": "AI Engineer" }
+  ],
+  "knowsLanguage": ["Bosnian", "English", "German", "Spanish"],
+  "knowsAbout": [
+    "AI product engineering", "AI agents", "LLM features in production",
+    "Retrieval-augmented generation", "LLM evaluation", "Langfuse",
+    "Model Context Protocol", "Knowledge graphs", "Data engineering",
+    "Microsoft Azure", "Microsoft Fabric", "Spec-driven development",
+    "Software architecture", "Technical leadership", "Event-driven architecture",
+    "Data modeling", "Ruby", "Ruby on Rails", "TypeScript", "Ember.js",
+    "PostgreSQL", "Kubernetes", "Applicant tracking systems", "Recruitment technology"
+  ],
+  "makesOffer": [{% for s in h.services %}
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ s.title | jsonify }}, "description": {{ s.text | strip | jsonify }}, "url": "{{ site.url }}/services/#{{ s.name | downcase }}" } }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "subjectOf": [
+    { "@type": "WebPage", "name": "CV", "url": "{{ site.url }}/cv/" },
+    { "@type": "DigitalDocument", "name": "CV (PDF)", "url": "{{ site.url }}/cv/Muhamed_Isabegovic_CV.pdf", "encodingFormat": "application/pdf" },
+    { "@type": "DigitalDocument", "name": "CV (JSON Resume)", "url": "{{ site.url }}/cv.json", "encodingFormat": "application/json" }
+  ],
+  "sameAs": [
+    "https://github.com/misabegovic",
+    "https://www.linkedin.com/in/muhamed-isabegovic/",
+    "https://twitter.com/m_isabegovic",
+    "https://x.com/m_isabegovic"
+  ]
+}
+</script>

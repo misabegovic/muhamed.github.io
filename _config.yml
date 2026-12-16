@@ -1,0 +1,105 @@
+#
+# This file contains configuration flags to customize your site
+#
+
+# Full site title, used in <title> tags, og:site_name, and JSON-LD.
+# The header keeps the short `name` above.
+title: Muhamed Isabegovic
+
+# Name of the author
+author: Muhamed Isabegovic
+
+# Short bio or description (displayed in the header)
+description: Staff Engineer, based in Vienna. I make software and lead teams, build open-source tools for teams that write code with AI agents, and work with teams through my own company.
+
+#
+# Flags below are optional
+#
+
+# Structured metadata for jekyll-seo-tag (Twitter cards + JSON-LD sameAs links)
+twitter:
+  username: m_isabegovic
+  card: summary_large_image
+social:
+  name: Muhamed Isabegovic
+  links:
+    - https://github.com/misabegovic
+    - https://www.linkedin.com/in/muhamed-isabegovic/
+    - https://twitter.com/m_isabegovic
+
+# Enter your Disqus shortname (not your username) to enable commenting on posts
+# You can find your shortname on the Settings page of your Disqus account
+disqus:
+
+# Enter your Google Analytics web tracking code (e.g. UA-2110908-2) to activate tracking
+google_analytics:
+
+# For newer "GA4" analytics, use the following instead of the "UA" entry above
+#google_analytics_ga4: G-GABC1DEFG
+
+# Your website URL (e.g. http://amitmerchant1990.github.io or http://www.amitmerchant.com)
+# Used for Sitemap.xml and your RSS feed
+url: https://muhamed.at
+
+# If you're hosting your site at a Project repository on GitHub pages
+# (http://yourusername.github.io/repository-name)
+# and NOT your User repository (http://yourusername.github.io)
+# then add in the baseurl here, like this: "/repository-name"
+baseurl: ""
+
+#
+# !! You don't need to change any of the configuration flags below !!
+#
+
+permalink: /:title/
+
+# Jekyll 3 now only supports Kramdown for Markdown
+kramdown:
+  # Use GitHub flavored markdown, including triple backtick fenced code blocks
+  input: GFM
+  # Jekyll 3 and GitHub Pages now only support rouge for syntax highlighting
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    # Use existing pygments syntax highlighting css
+    css_class: 'highlight'
+
+# Set the Sass partials directory, as we're using @imports
+sass:
+  style: :expanded # You might prefer to minify using :compressed
+
+# Use the following plug-ins
+plugins:
+  - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
+  - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
+  - jekyll-seo-tag
+include: ['_pages']
+
+collections:
+  stream:
+    output: true
+    permalink: /brain/:slug/
+  # One profile page per project.
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+# Exclude these files from your production _site
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - CNAME
+  - vendor
+  - node_modules
+
+
+# Every page previews with the share image unless it sets its own image:, so
+# jekyll-seo-tag emits og:image and the large Twitter card itself.
+defaults:
+  - scope: { path: "" }
+    values:
+      image: /images/social/share.png
+  - scope: { path: "", type: projects }
+    values:
+      layout: project

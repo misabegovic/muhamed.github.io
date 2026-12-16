@@ -1,0 +1,43 @@
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <p>{{ site.data.home.person.role }}. Vienna, working remotely in Europe and beyond.</p>
+      <a class="text-link" href="{{ site.baseurl }}/contact/">Get in touch</a>
+    </div>
+    <nav class="foot-nav" aria-label="Site">
+      <h2>Site</h2>
+      <ul role="list">
+        <li><a href="{{ site.baseurl }}/services/">Services</a></li>
+        <li><a href="{{ site.baseurl }}/rails/">Rails consulting</a></li>
+        <li><a href="{{ site.baseurl }}/work/">Work</a></li>
+        <li><a href="{{ site.baseurl }}/projects/">Projects</a></li>
+        <li><a href="{{ site.baseurl }}/writing/">Writing</a></li>
+        <li><a href="{{ site.baseurl }}/brain/">Brain</a></li>
+        <li><a href="{{ site.baseurl }}/tags/">Tags</a></li>
+        <li><a href="{{ site.baseurl }}/about/">About</a></li>
+        <li><a href="{{ site.baseurl }}/cv/">CV</a></li>
+        <li><a href="{{ site.baseurl }}/cv/Muhamed_Isabegovic_CV.pdf" download>CV (PDF)</a></li>
+        <li><a href="{{ site.baseurl }}/brand/">Brand kit</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-nav" aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
+      <ul role="list">
+        <li><a href="https://github.com/misabegovic">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/muhamed-isabegovic/">LinkedIn</a></li>
+        <li><a href="https://twitter.com/m_isabegovic">X</a></li>
+        <li><a href="https://buymeacoffee.com/m_isabegovic">Buy me a coffee</a></li>
+        <li><a href="{{ site.baseurl }}/feed.xml">Writing feed</a></li>
+        <li><a href="{{ site.baseurl }}/brain.xml">Brain feed</a></li>
+      </ul>
+    </nav>
+  </div>
+  {%- comment -%} The name, large, with the stroke: the last thing on every page (owner, 2026-11-23; a small name above the text until then). {%- endcomment %}
+  <div class="wrap foot-sign"><a href="{{ site.baseurl }}/"><mark>Muhamed</mark> Isabegovic</a></div>
+  <div class="wrap foot-base">
+    <p>© {{ site.time | date: "%Y" }} {{ site.author }}</p>
+    <div id="webring-widget"></div>
+  </div>
+</footer>
+<script defer src="{{ site.baseurl }}/assets/site.js?v={{ '/assets/site.js' | asset_digest }}"></script>
+<script defer src="https://rubywebring.org/widget.js" data-member-uid="7d0ab531a9134cb1d64667f985dbb402" data-widget-type="full" data-styles="layout" data-prev-text="Prev" data-random-text="Random" data-next-text="Next"></script>
