@@ -349,6 +349,14 @@ mark {
 @media (min-width: 2000px) { .portrait { min-height: 50rem; } }
 @media (min-width: 2400px) { .portrait { min-height: 58rem; } }
 
+/* Event logos */
+
+.event-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; margin-top: 1rem; }
+.event-logos img { height: 2.75rem; width: auto; opacity: 0.9; }
+/* The three logos stay on one line beside the list. */
+@media (min-width: 961px) and (max-width: 1279px) { .event-logos { gap: 1.25rem 1.5rem; } .event-logos img { height: 2rem; } }
+.event-logos a:hover img { opacity: 1; }
+
 .placeholder { outline: 1.5px dashed #c9c9c2; outline-offset: -1.5px; background: repeating-linear-gradient(135deg, #fafaf8 0 8px, #f3f3f0 8px 16px); }
 .placeholder-tag { justify-self: start; padding: 0.15rem 0.5rem; border-radius: 3px; background: var(--ink); color: var(--paper); font-size: 0.75rem; font-weight: 650; }
 
@@ -720,6 +728,51 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
 .community-list li:first-child { padding-top: 0; border-top: 0; }
 .community-list strong { color: var(--on-dark); font-weight: 750; }
 
+/* The homepage's band: a photo of the room across the top with the heading
+   over it, then one column an event (owner, 2026-11-22; a heading beside
+   three sentences until then). The Rails page keeps the plain band. */
+.community-home { padding-top: 0; }
+.community-top { display: grid; margin-bottom: clamp(2.5rem, 1.5rem + 2.5vw, 3.75rem); }
+.community-top > * { grid-area: 1 / 1; }
+.community-photo { position: relative; }
+.community-photo img { width: 100%; height: clamp(17rem, 9rem + 24vw, 29rem); object-fit: cover; object-position: 50% 68%; background: var(--dark); }
+/* Fades into the band, so the heading reads on it. */
+.community-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(17 17 17 / 0.05) 30%, rgb(17 17 17 / 0.78) 78%, #111 100%); background: linear-gradient(to bottom, color-mix(in srgb, var(--dark) 5%, transparent) 30%, color-mix(in srgb, var(--dark) 78%, transparent) 78%, var(--dark) 100%); }
+.community-photo figcaption { position: absolute; z-index: 1; top: 1rem; right: var(--pad); padding: 0.25rem 0.65rem; border-radius: 999px; background: rgb(17 17 17 / 0.6); font-size: 0.8125rem; color: var(--on-dark); }
+.community-bar { position: relative; z-index: 1; align-self: end; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 3rem; padding-bottom: 0.25rem; }
+.community-bar .community-title { text-shadow: 0 1px 24px rgb(0 0 0 / 0.5); }
+.events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(2rem, 1rem + 3vw, 3.5rem); }
+.event { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; padding-top: 1.75rem; border-top: 3px solid var(--on-dark); }
+.event-logo { display: flex; align-items: center; justify-self: start; height: 3.25rem; margin-bottom: 1.5rem; }
+.event-logo img { width: auto; height: 2.75rem; opacity: 0.9; }
+.event-logo:hover img { opacity: 1; }
+.event-role { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-dark-2); }
+.event-place { margin-top: 0.4rem; font-size: var(--t-card); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.event-note { margin-top: 0.75rem; line-height: 1.5; color: var(--on-dark-2); }
+.event-stats { display: flex; flex-wrap: wrap; align-self: end; gap: 0.75rem 2rem; margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.16); }
+.event-stats div { display: grid; }
+.event-stats dt { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--yellow); }
+.event-stats dd { margin: 0.3rem 0 0; font-size: var(--t-small); color: var(--on-dark-2); }
+@media (max-width: 960px) {
+  .events { grid-template-columns: 1fr; gap: 0; }
+  .event { display: block; padding-block: 1.5rem; }
+  .event + .event { border-top: 1px solid rgb(255 255 255 / 0.16); }
+  .event-logo { height: 2.25rem; margin-bottom: 1rem; }
+  .event-logo img { height: 2rem; }
+}
+/* Phones: the heading sits under the photo, and an event is its place and numbers. */
+@media (max-width: 700px) {
+  .community-top { display: block; margin-bottom: 1.75rem; }
+  .community-photo img { height: 15rem; }
+  .community-photo::after { inset: 0 0 auto; height: 15rem; background: linear-gradient(to bottom, transparent 55%, var(--dark) 100%); }
+  .community-photo figcaption { top: 0.75rem; }
+  .community-bar { padding-top: 0.5rem; }
+  .community-bar .community-title { text-shadow: none; }
+  .event-note { display: none; }
+  .event-stats { margin-top: 1rem; padding-top: 0; border-top: 0; gap: 0.5rem 1.5rem; }
+  .event-stats dt { font-size: 1.5rem; }
+}
+
 /* Latest */
 
 .latest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2.5rem, 1rem + 5vw, 6rem); }
@@ -909,10 +962,15 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
   .about-role { margin-top: 0; align-self: start; }
   .about-name { align-self: end; }
 }
-/* About opens on a lead, and each section starts under a rule as on the CV. */
+/* About opens on a lead, each section starts under a rule as on the CV, and
+   the Community section shows the room (owner, 2026-11-23; even text with
+   small headings until then). */
 .about-page .prose > p:first-child { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); font-weight: 600; line-height: 1.32; letter-spacing: -0.02em; text-wrap: pretty; }
 .about-page .prose h2 { margin-top: 2.75em; padding-top: 0.9rem; border-top: 3px solid var(--ink); font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem); }
 .about-page .prose h2 + * { margin-top: 0.9em; }
+.about-photo { margin-block: 2rem; }
+.about-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; background: var(--dark); }
+.about-photo figcaption { margin-top: 0.6rem; font-size: var(--t-small); color: var(--ink-3); }
 .prose > * + * { margin-top: 1.25em; }
 .prose h2 { margin-top: 2.25em; font-size: var(--t-h3); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 .prose h3 { margin-top: 2em; font-size: 1.25rem; font-weight: 750; letter-spacing: -0.01em; }
@@ -1561,6 +1619,7 @@ a:hover .arr-down { transform: translateY(2px); }
      band and the footer are only a step darker than the page. */
   :where([data-scheme="dark"]) .portrait figcaption { border: 1px solid var(--line); }
   :where([data-scheme="dark"]) .community { border-block: 1px solid var(--line); }
+  :where([data-scheme="dark"]) .community-home { border-top: 0; }
   :where([data-scheme="dark"]) .foot { border-top: 1px solid var(--line); }
 
   /* Screenshots, thumbnails and the white banners are mostly white; toned
@@ -1643,8 +1702,8 @@ a:hover .arr-down { transform: translateY(2px); }
   .feature-head, .capability-head, .about-card, .month-name { position: static; }
   .quotes-hint { display: none; }
   /* The dark band prints as it is drawn: its text is light. */
-  .community { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .month, .family, .proof { break-inside: avoid; }
+  .community, .community-photo::after, .event-stats dt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .month, .family, .event, .proof { break-inside: avoid; }
   h1, h2, h3, .cv-heading { break-after: avoid; }
   .cv-role h3, .cv-meta { break-after: avoid; }
   .proofs li, .quote, .cv-quote, figure, pre, blockquote, tr, .card, .project-card { break-inside: avoid; }

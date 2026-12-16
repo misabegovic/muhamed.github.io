@@ -40,6 +40,10 @@ hero:
         These days I also work one layer up, with agents writing the code, and
         build open-source tools that keep it reliable.
       link: { label: Tools, url: "#h-tools" }
+    - text: >-
+        And I organise conferences to get people who build software into one
+        room.
+      link: { label: Conferences, url: "#community" }
   # Teams bring me in through my company; no job-seeking line (owner, 2026-10-21).
   # Where I work; the company's name is on Contact, the CV and the imprint.
   # Europe and beyond: clients outside Europe too (owner, 2026-10-29).
@@ -394,6 +398,50 @@ open_source:
       catalogue of 26 architecture laws, worked examples, agent skills and
       hooks, as one command in every package manager. Ten releases since
       August 2026.
+
+# The event logos are white on transparent, drawn on the dark section.
+community_logos:
+  # width and height: the file's own size, so the page keeps its place while it loads.
+  - { name: GoatConf 2027, logo: /images/logos/goatconf.svg, width: 300, height: 101, url: "https://goatconf.com/" }
+  - { name: RubyConf Austria, logo: /images/logos/rubyconf-austria.svg, width: 212, height: 68, url: "https://www.rubyconf.at/" }
+  - { name: EuRuKo 2024, logo: /images/logos/euruko.svg, width: 166, height: 41, url: "https://2024.euruko.org" }
+# The band's photo: the audience at RubyConf Austria 2026, from the
+# conference's own gallery (rubyconf.at/photos, DSC_5959), used on the owner's
+# word (2026-11-22) and credited to its photographer in the band.
+community_photo:
+  src: /images/community/rubyconf-austria-2026
+  width: 1800
+  height: 1202
+  alt: The audience at RubyConf Austria 2026, in the red seats of the hall
+  credit: "RubyConf Austria 2026 · Photo: Alessandro Bruckheimer"
+# One column an event (owner, 2026-11-22; three sentences until then): logo
+# names its entry in community_logos; the facts are those sentences', split
+# into a role, a place and date, one line and the numbers. The RubyConf
+# Austria line is the Rails page's (_data/rails.yml).
+community:
+  - logo: goatconf
+    role: Founding and organising
+    place: Tuzla, 3–5 June 2027
+    note: A free conference for people who build and sell software, hosted by IPI Academy.
+    stats:
+      - { value: "3", label: days }
+      - { value: Free, label: to attend }
+  - logo: rubyconf-austria
+    role: Founded and organised
+    place: Vienna, 2026
+    note: The first RubyConf Austria, with Dave Thomas, Chad Fowler, José Valim and Armin Ronacher on the programme.
+    stats:
+      # About 200 attended (owner, 2026-11-25).
+      - { value: "~200", label: attendees }
+      - { value: "13", label: speakers }
+  - logo: euruko
+    role: Organised
+    place: Sarajevo, 2024
+    note: EuRuKo, Europe's longest-running Ruby conference.
+    stats:
+      - { value: "700", label: attendees }
+      - { value: "50", label: speakers }
+      - { value: 25+, label: countries }
 
 # Real, attributed and permitted quotes only. Entries marked placeholder show
 # only while show_placeholders is on; replace each with a real quote (and drop
