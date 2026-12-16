@@ -30,6 +30,7 @@ const OUT = path.join(SITE, 'images/social');
 fs.mkdirSync(OUT, { recursive: true });
 const font = (f) => 'file://' + path.join(SITE, 'assets/fonts', f);
 const photo = 'file://' + path.join(SITE, 'images/profile.jpg');
+const goatconf = 'file://' + path.join(SITE, 'images/logos/goatconf.svg');
 
 const base = `
 @font-face { font-family: "SG"; src: url("${font('schibsted-grotesk-latin.woff2')}") format("woff2"); font-weight: 400 900; }
@@ -108,9 +109,22 @@ function railsShare(w, h) {
     <div style="padding:64px 56px 56px 72px;display:grid;grid-template-rows:auto 1fr auto">
       <div class="rule" style="padding-top:18px;display:flex;justify-content:space-between;align-items:baseline"><span class="wordmark" style="font-size:26px">Muhamed Isabegovic</span><span class="muted" style="font-size:18px;font-weight:650;letter-spacing:.08em;text-transform:uppercase">Ruby on Rails consulting</span></div>
       <h1 style="font-size:70px;align-self:center">Rails apps, from the first release to the <mark>tenth year</mark>.</h1>
-      <div class="muted" style="font-size:21px;font-weight:500;white-space:nowrap">Rubyist since 2016 · 4 gems on RubyGems · <b style="color:var(--ink)">muhamed.at/rails</b></div>
+      <div class="muted" style="font-size:21px;font-weight:500;white-space:nowrap">Rubyist since 2016 · RubyConf Austria founder · <b style="color:var(--ink)">muhamed.at/rails</b></div>
     </div>
     <div style="background:var(--dark)"><img src="${photo}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></div>
+  </div>`;
+}
+
+// One card per brain note that earns its own preview, in the share card's
+// layout: the note's title on the left, its subject's mark on the right.
+function goatconfNote(w, h) {
+  return `<div class="stage" style="--w:${w}px;--h:${h}px;display:grid;grid-template-columns:1fr 400px;">
+    <div style="padding:64px 56px 56px 72px;display:grid;grid-template-rows:auto 1fr auto">
+      <div class="rule" style="padding-top:18px"><span class="wordmark" style="font-size:26px">Muhamed Isabegovic</span></div>
+      <h1 style="font-size:68px;align-self:center">GoatConf: a free conference in Tuzla, built like <mark>Pi</mark>.</h1>
+      <div class="muted" style="font-size:22px;font-weight:500">Tuzla · 3–5 June 2027 · Free to attend · <b style="color:var(--ink)">goatconf.com</b></div>
+    </div>
+    <div style="background:#0b3d91;display:grid;place-items:center"><img src="${goatconf}" alt="" style="width:280px;height:280px;object-fit:cover;object-position:left center"></div>
   </div>`;
 }
 
@@ -195,7 +209,7 @@ const writing = [
     const slug = f.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
     return { file: `cards/post-${slug}.jpg`, title: fmField(fm, 'title'), text: fmField(fm, 'description') || fmField(fm, 'excerpt') || '', kicker: `Writing · ${day(f)}`, url: `muhamed.at/${slug}`, section: 'muhamed.at/writing' };
   }),
-  // A note with its own image: keeps it.
+  // A note with its own image: (the GoatConf one) keeps it.
   ...fs.readdirSync(path.join(SITE, '_stream')).filter((f) => f.endsWith('.md')).map((f) => ({ f, fm: frontMatter('_stream', f) })).filter(({ fm }) => !/^image:/m.test(fm)).map(({ f, fm }) => {
     const slug = f.replace(/\.md$/, '');
     return { file: `cards/note-${slug}.jpg`, title: fmField(fm, 'title'), text: (fmField(fm, 'source') || '').replace(/^Internal note$/, ''), kicker: `Brain · ${fmField(fm, 'type') || 'note'} · ${day(fmField(fm, 'date'))}`, url: `muhamed.at/brain/${slug}`, section: 'muhamed.at/brain' };
@@ -223,6 +237,7 @@ function writingCard(it, w, h) {
 
 const jobs = [
   ['share.png', 1200, 630, share(1200, 630)],
+  ['goatconf-2027.png', 1200, 630, goatconfNote(1200, 630)],
   ['rails.png', 1200, 630, railsShare(1200, 630)],
   ['linkedin-header.png', 1584, 396, header(1584, 396, 470)],
   ['x-header.png', 1500, 500, header(1500, 500, 450)],

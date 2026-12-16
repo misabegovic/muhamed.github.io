@@ -11,8 +11,9 @@ cta: { label: Visit hunt.rubyconf.at, url: "https://hunt.rubyconf.at" }
 links:
   - { label: hunt.rubyconf.at, url: "https://hunt.rubyconf.at", note: "kept online as the reference" }
   - { label: Source on GitHub, url: "https://github.com/Ruby-Austria/treasure_hunt", note: "Ruby-Austria/treasure_hunt, MIT" }
+  - { label: Why I open-sourced it, url: "/brain/treasure-hunt-open-sourced/", note: "a note in my brain" }
 facts:
-  - { label: Role, value: "I built it" }
+  - { label: Role, value: "I built it, for the conference I co-organised" }
   - { label: Event, value: "RubyConf Austria 2026, Vienna, 29 to 31 May 2026: two hunts, 39 clues" }
   - { label: Built with, value: "Rails 8.1, Hotwire, Tailwind, Solid Queue, PostgreSQL; Kamal or Railway" }
   - { label: Tests, value: "419 tests, 89% line coverage" }
@@ -77,5 +78,6 @@ features:
 shows:
   title: What it shows about how I work.
   text: |
-    I build the thing the event needs, run it live for the people in the room, and then make it useful for the next person: documented, configurable in one place, tested, and open.
+    I build the thing the event needs, run it live for the people in the room, and then make it useful for the next person: documented, configurable in one place, tested, and open. Organising a conference and shipping its software in the same months is the kind of ownership I bring to a team.
+  link: { label: The community I bring together, url: "/#community" }
 ---

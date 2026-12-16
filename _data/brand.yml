@@ -59,11 +59,12 @@ bios:
     name: Medium
     text: >-
       Muhamed Isabegovic is a Staff Engineer, based in Vienna. He builds
-      open-source tools for teams that write code with AI agents.
+      open-source tools for teams that write code with AI agents. He organised
+      EuRuKo 2024 in Sarajevo and founded RubyConf Austria and GoatConf.
   - id: long
     name: Long
     text: >-
-      Muhamed Isabegovic is a Staff Engineer, based in Vienna. He has made
-      software from trading systems in C++ to SaaS products in Rails and AI
-      features, and led engineering teams along the way. He builds open-source
-      tools for teams that write code with AI agents.
+      Muhamed Isabegovic is a Staff Engineer, based in Vienna. He builds
+      open-source tools for teams that write code with AI agents. He organised
+      EuRuKo 2024 in Sarajevo and founded RubyConf Austria and GoatConf, a free
+      conference in Tuzla for people who build and sell software.

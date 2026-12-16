@@ -118,6 +118,39 @@
   </section>
   {% endif %}
 
+  {%- comment -%} The room across the top with the heading over it, then one column an event (owner, 2026-11-22). {%- endcomment -%}
+  {% if h.community.size > 0 %}
+  {% assign ph = h.community_photo %}
+  <section id="community" class="community community-home" aria-labelledby="h-community">
+    <div class="community-top">
+      {% if ph %}
+      <figure class="community-photo">
+        <img src="{{ site.baseurl }}{{ ph.src }}-1200.webp" srcset="{{ site.baseurl }}{{ ph.src }}-800.webp 800w, {{ site.baseurl }}{{ ph.src }}-1200.webp 1200w, {{ site.baseurl }}{{ ph.src }}-1800.webp 1800w" sizes="100vw" alt="{{ ph.alt }}" width="{{ ph.width }}" height="{{ ph.height }}" loading="lazy">
+        <figcaption>{{ ph.credit }}</figcaption>
+      </figure>
+      {% endif %}
+      <div class="wrap community-bar">
+        <h2 id="h-community" class="community-title">I bring the community <mark>together</mark>.</h2>
+        <a class="button" href="{{ site.baseurl }}/contact/#speaking">Invite me to speak{{ arr }}</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="events" role="list">
+        {% for item in h.community %}
+        {% assign logo_path = "/images/logos/" | append: item.logo | append: ".svg" %}{% assign event = h.community_logos | where: "logo", logo_path | first %}
+        <li class="event">
+          <a class="event-logo" href="{{ event.url }}"><img src="{{ site.baseurl }}{{ event.logo }}" alt="{{ event.name }}" width="{{ event.width }}" height="{{ event.height }}" loading="lazy"></a>
+          <p class="event-role">{{ item.role }}</p>
+          <h3 class="event-place">{{ item.place }}</h3>
+          <p class="event-note">{{ item.note }}</p>
+          <dl class="event-stats">{% for st in item.stats %}<div><dt>{{ st.value }}</dt><dd>{{ st.label }}</dd></div>{% endfor %}</dl>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
   {%- comment -%} One strip of pills, the first two groups together (owner, 2026-11-22). {%- endcomment -%}
   {% if h.stack.size > 0 %}
   <section id="stack" class="section section-rule stack-strip" aria-labelledby="h-stack">
