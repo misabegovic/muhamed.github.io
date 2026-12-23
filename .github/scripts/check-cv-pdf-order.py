@@ -23,8 +23,12 @@ for name, t in [("pdftotext -raw", raw), ("pypdf", pp)]:
     for r in roles:
         at = n.find(norm(r["title"] + (f' · {r["at"]}' if r["at"] else "")), at + 1)
         pos.append(at)
+    # The roles end where the skills start; the first group's name comes from the data.
+    end = n.find("Skills " + norm(data["skills"][0]["group"]))
+    if end < 0:
+        print(f"{name}: no Skills heading found after the roles"); ok = False; continue
     for i, r in enumerate(roles):
-        lo = pos[i]; hi = min([p for p in pos if p > lo] + [n.find("Skills Product and AI")])
+        lo = pos[i]; hi = min([p for p in pos if p > lo] + [end])
         for b in r["bullets"]:
             bi = n.find(norm(b)[:40])
             if lo < 0 or not (lo < bi < hi): bad.append(f'{r["at"][:12]}: {b[:28]}')

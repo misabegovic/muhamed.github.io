@@ -10,12 +10,33 @@
     "github.com/misabegovic",
     "x.com/m_isabegovic"
   ],
+  "key_skills": [
+    "Python",
+    "Django",
+    "Ruby on Rails",
+    "TypeScript",
+    "Node.js",
+    "React",
+    "PostgreSQL",
+    "AI agents",
+    "LLMs",
+    "RAG",
+    "MCP",
+    "Data pipelines",
+    "Event-driven architecture",
+    "Access control (RBAC)",
+    "Azure",
+    "Google Cloud",
+    "Kubernetes",
+    "CI/CD",
+    "Technical leadership"
+  ],
   "experience": [
     {
       "title": "Staff Engineer and Founder",
       "at": "Isabegovic Muhamed e.U.",
       "location": "Vienna, Austria",
-      "summary": "My own company. Since 2025 I have worked through it on B2B contracts as a staff engineer and technical lead. It also runs my product Usput.ba and RubyConf Austria, and it ran EuRuKo 2024 while I was at Meisterlabs. The work is grouped below.",
+      "summary": "My own company. Since 2025 I have worked through it on B2B contracts as a staff engineer and technical lead. It also runs my product Usput.ba and RubyConf Austria, and it ran EuRuKo 2024 while I was at Meisterlabs. The work is below.",
       "start": "2024-01",
       "end": null,
       "nested": false,
@@ -23,22 +44,39 @@
         "start": "2024-01"
       },
       "bullets": [],
+      "leads": [],
       "dates": "01/2024 - Present"
     },
     {
       "title": "A data platform with AI agents, from proof of concept to production",
       "at": "",
       "location": null,
-      "summary": "As staff engineer, working inside a client's team through an engineering consultancy.",
+      "summary": "As staff engineer in a client's team, through a consultancy. People and AI agents ask about company data in plain language.",
       "start": null,
       "end": null,
       "nested": true,
       "extra": {},
       "bullets": [
-        "Took over a proof-of-concept data platform with AI agents and, with my team, brought it to stable production, with observability for its pipelines and agents. Worked inside the client's team and helped set its technical direction.",
-        "Built the data pipelines on Azure and Microsoft Fabric in a medallion architecture: PySpark notebooks combine the sources, and knowledge graphs in FalkorDB are built on the result.",
-        "Built AI agents on OpenAI models in Microsoft Foundry that enrich and classify the data. They make fast, typed decisions through OpenAI's Decisions API and reach the graph and the data as tools through MCP servers.",
-        "Introduced AI-native delivery in my team: agents write the code; engineers shape the work and review the result. Helped the client's engineers bring AI into their own development lifecycle."
+        "Took over a proof of concept and, with my team, brought it to stable production, with observability for its pipelines and agents. Helped set the client's technical direction, including build-or-buy advice for leadership.",
+        "Designed, built and shipped role-based access control (RBAC) for people and AI agents: each sees only the records and fields their role allows. RuboCop-style cops enforce this on every query, using FalkorDB's native parser.",
+        "Black-box tested it end to end with simulated users: Claude Haiku agents in three invented worlds, small to large. Checked the tests with mutation testing (mutmut) and formally verified the core RBAC rules in Lean 4.",
+        "Built its admin console from scratch in Python, Django and PostgreSQL, with Microsoft Entra ID single sign-on. Business teams decide who sees what, without an engineer or a release, and every change is logged.",
+        "Cut the LLM cost of AI search by about 75% with the team, by moving to a newer model, just as accurate in tests.",
+        "Built AI agents that enrich and classify the data, on OpenAI models in Microsoft Foundry. They make typed decisions through OpenAI's Decisions API, and query the data and a knowledge graph through MCP servers.",
+        "Built the data pipelines with PySpark on Azure and Microsoft Fabric (medallion architecture), and the knowledge graphs in FalkorDB. A data quality score, also shown in Power BI, tells people and agents which records to rely on.",
+        "Built a developer platform: one command runs the full system on a laptop, so changes can be tried in minutes.",
+        "Introduced AI-native delivery in my team: agents write the code, engineers shape and review it, and nothing merges until it passes every test and security scan in GitHub Actions. Helped the client's engineers bring AI into their work."
+      ],
+      "leads": [
+        "Took over a proof of concept and, with my team, brought it to stable production",
+        "Designed, built and shipped role-based access control (RBAC) for people and AI agents",
+        "Black-box tested it end to end with simulated users",
+        "Built its admin console from scratch in Python, Django and PostgreSQL",
+        "Cut the LLM cost of AI search by about 75%",
+        "",
+        "",
+        "",
+        ""
       ],
       "dates": null
     },
@@ -52,11 +90,18 @@
       "nested": true,
       "extra": {},
       "bullets": [
-        "Owned AI features from pitch and spec to rollout and measurement, working in Shape Up.",
-        "Shipped a feature that requests missing information to all customers: it detects what an application is missing, drafts a short questionnaire for the candidate with an LLM, saves the answers to the application and re-runs screening.",
+        "Owned AI features end to end, from pitch and spec to rollout and measurement, working in Shape Up.",
+        "Shipped to all customers a feature that asks candidates for missing information: it detects what an application is missing, drafts a short questionnaire with an LLM, saves the answers to the application and re-runs screening.",
         "Rebuilt AI screening on the product's trigger system, so recruiters can screen at any stage and save criteria on job templates. Backfilled every company and rolled it out to all customers behind Flipper feature flags.",
         "Moved the prompts for the AI features into Langfuse, with datasets, LLM judges and live scoring of production traffic. Ran A/B experiments there between prompt and model versions and promoted the winners.",
         "Shipped a customer-requested feature that moves candidates automatically according to the screening outcome. Made screening wait for CV parsing, so no candidate is screened before their CV has been read."
+      ],
+      "leads": [
+        "Owned AI features end to end",
+        "",
+        "Rebuilt AI screening",
+        "",
+        ""
       ],
       "dates": null
     },
@@ -70,6 +115,7 @@
       "nested": true,
       "extra": {},
       "bullets": [],
+      "leads": [],
       "dates": null
     },
     {
@@ -85,9 +131,17 @@
         "Led two teams, one on our Rails product and one on the acquirer's Node.js/TypeScript product, and owned delivery jointly with a product manager.",
         "Merged the two products after the acquisition: a single Vue.js frontend, one shared database for clients and login sessions, and common ATS integrations, with new functionality shipped behind Flipper flags.",
         "Co-built and maintained the event-driven system on Redis Pub/Sub that connects the two stacks and that new functionality is built on, with Google Cloud Tasks as a fallback and to manage workload.",
-        "Built the data pipelines that import jobs, candidates and applications from 20+ applicant tracking systems, normalise them into one model and pass them on to the AI features. The AI features worked the same for every client, and adding a new ATS needed no new code elsewhere.",
+        "Built the data pipelines that import jobs, candidates and applications from 20+ applicant tracking systems, normalise them into one data model and pass them on to the AI features. The AI features worked the same for every client, and adding a new ATS needed no new code elsewhere.",
         "Introduced spec-driven development: features are written up as specs and agreed first, then implemented with coding agents and reviewed by engineers.",
-        "Owned DevOps and CI/CD on Google Cloud, including monitoring and observability for the parts my teams ran. Ran integration and background jobs on Google Cloud Functions, triggered by events, queues or a schedule."
+        "Owned DevOps and CI/CD on Google Cloud, including monitoring and observability for the parts my teams ran. Ran serverless integration and background jobs on Google Cloud Functions, triggered by events, queues or a schedule."
+      ],
+      "leads": [
+        "Led two teams",
+        "Merged the two products after the acquisition",
+        "",
+        "",
+        "",
+        ""
       ],
       "dates": null
     },
@@ -95,7 +149,7 @@
       "title": "Founder and AI Engineer",
       "at": "Usput.ba",
       "location": null,
-      "summary": "A travel guide to Bosnia and Herzegovina with thousands of visits a month, which I build and run alone on Rails and Hotwire, deployed with Kamal. It is where I first try AI features with real users, behind Flipper flags.",
+      "summary": "A travel guide to Bosnia and Herzegovina with thousands of visits a month, which I build and run on Rails and Hotwire, deployed with Kamal. It is where I first try AI features with real users.",
       "start": null,
       "end": null,
       "nested": true,
@@ -103,9 +157,14 @@
         "under": "founder"
       },
       "bullets": [
-        "Built retrieval-augmented generation (RAG) on pgvector: descriptions, audio-tour scripts and itineraries are written from records retrieved from a places API and the site's own database, not from the model's memory.",
+        "Built retrieval-augmented generation (RAG): descriptions and audio-tour scripts start from records in a places API and the site's own database.",
         "Built the LLM layer on RubyLLM with schema-enforced structured output, layered retries, JSON repair and versioned prompts, configured for OpenAI, Anthropic and Google Gemini models.",
-        "Wrote an MCP server in plain Ruby, with tests and a rule-based validator that catches invented details in the records the model creates."
+        "Built an MCP server in Ruby on the official SDK, and a rule-based validator that flags places the model made up."
+      ],
+      "leads": [
+        "",
+        "",
+        ""
       ],
       "dates": null
     },
@@ -122,6 +181,11 @@
         "EuRuKo 2024, Sarajevo: 3 days, 3 tracks, 50 speakers from 25+ countries, 700 attendees.",
         "RubyConf Austria 2026, Vienna: 13 speakers and ~200 attendees, with workshops and a community day built around a treasure hunt app I wrote (hunt.rubyconf.at).",
         "Led EuRuKo 2024 and RubyConf Austria 2026 end to end, budget and sponsorships included, with a small volunteer team. GoatConf follows in Tuzla in June 2027."
+      ],
+      "leads": [
+        "",
+        "",
+        ""
       ],
       "dates": null
     },
@@ -141,6 +205,11 @@
         "Proposed, designed and built a plans and permissions system shared by Accounts, MindMeister and MeisterTask. It replaced feature checks hardcoded across the apps, so the product team could set up plans and run billing experiments without developer time.",
         "Built MindMeister product features for three years, behind Flipper feature flags, and ran A/B experiments across markets: pricing and plans, paywalls and upgrade prompts, onboarding and sign-up, and new features before release.",
         "Maintained, monitored and expanded the Kubernetes setup for MindMeister: its dashboards, metrics and alerts, the Helm charts and deployment configuration, and new services and environments. Split backend and frontend deployments into separate pipelines, so the frontend went from weekly releases tied to the backend to daily ones."
+      ],
+      "leads": [
+        "Proposed, designed and built a plans and permissions system",
+        "",
+        ""
       ],
       "dates": "11/2021 - 12/2024"
     },
@@ -163,6 +232,13 @@
         "Agreed priorities, timelines and trade-offs with the founders, product, design and sales, and ran sprint, roadmap and release planning, retrospectives and the rules for code review.",
         "Designed the hiring process and, for the engineers I hired, ran the technical interviews, made the decisions and onboarded them."
       ],
+      "leads": [
+        "Led the engineering team as it grew from about 12 to about 30 engineers",
+        "",
+        "",
+        "",
+        ""
+      ],
       "dates": "10/2019 - 07/2021"
     },
     {
@@ -181,6 +257,10 @@
         "Built trading algorithms and worked on the traders' analytics platform, in C++ on a real-time actor-model system (C++ Actor Framework).",
         "Built a Python test environment that emulated markets and trading systems, to test algorithms without live markets."
       ],
+      "leads": [
+        "Built trading algorithms",
+        ""
+      ],
       "dates": "01/2018 - 09/2019"
     },
     {
@@ -196,100 +276,159 @@
         "end": "2017"
       },
       "bullets": [],
+      "leads": [],
       "dates": "2016 - 2017"
     }
   ],
   "skills": [
     {
-      "group": "Product and AI",
+      "group": "Generative AI",
       "items": [
-        "LLM features",
         "AI agents",
-        "RAG",
+        "Large language models (LLMs)",
+        "Retrieval-augmented generation (RAG)",
+        "Model Context Protocol (MCP)",
+        "AI agent orchestration",
         "LLM evaluation",
+        "Prompt engineering",
+        "Prompt management",
         "Structured outputs",
         "Decision models",
-        "Prompt management",
-        "Langfuse",
-        "MCP",
-        "RubyLLM",
+        "Vector search",
         "OpenAI SDK",
-        "Microsoft Foundry",
-        "pgvector"
+        "Anthropic Claude",
+        "Google Gemini",
+        "Microsoft Foundry (Azure AI Foundry)",
+        "Langfuse",
+        "RubyLLM",
+        "AI coding agents (Claude Code)"
       ]
     },
     {
-      "group": "Architecture and leadership",
+      "group": "Backend and architecture",
       "items": [
+        "Python",
+        "Django",
+        "Django REST Framework",
+        "Ruby on Rails",
+        "Ruby",
+        "TypeScript",
+        "Node.js",
+        "Go",
+        "Rust",
+        "C++",
+        "SQL",
+        "PostgreSQL",
+        "pgvector",
+        "MySQL",
+        "Redis",
+        "Sidekiq",
+        "REST APIs",
+        "Microsoft Graph API",
         "Software architecture",
-        "Technical leadership",
-        "Spec-driven development",
+        "System design",
+        "Distributed systems",
         "Event-driven architecture",
-        "Data modelling",
-        "Research and development"
+        "Data modelling"
       ]
     },
     {
       "group": "Data",
       "items": [
         "Data engineering",
-        "Knowledge graphs",
-        "Data integration",
-        "Medallion architecture",
+        "ETL",
         "Microsoft Fabric",
-        "PySpark",
-        "FalkorDB"
+        "PySpark (Apache Spark)",
+        "Data lakehouse",
+        "Medallion architecture",
+        "Knowledge graphs",
+        "Graph databases",
+        "FalkorDB",
+        "Cypher",
+        "Data integration",
+        "Data quality",
+        "Data governance",
+        "Power BI"
       ]
     },
     {
-      "group": "Backend",
+      "group": "Cloud and DevOps",
       "items": [
-        "Ruby on Rails",
-        "Ruby",
-        "Node.js",
-        "TypeScript",
-        "Go",
-        "Rust",
-        "Python",
-        "C++",
-        "PostgreSQL",
-        "MySQL",
-        "Redis",
-        "Sidekiq"
+        "Microsoft Azure",
+        "Google Cloud (GCP)",
+        "Kubernetes",
+        "Docker",
+        "Helm",
+        "Kamal",
+        "CI/CD",
+        "GitHub Actions",
+        "DevSecOps",
+        "Serverless",
+        "Cloud Functions",
+        "Azure Container Apps",
+        "Azure Key Vault",
+        "Platform engineering",
+        "Observability"
+      ]
+    },
+    {
+      "group": "Security",
+      "items": [
+        "Role-based access control (RBAC)",
+        "Authentication and authorisation",
+        "Identity and access management (IAM)",
+        "Microsoft Entra ID (Azure AD)",
+        "Single sign-on (SSO)",
+        "OAuth 2.0",
+        "OpenID Connect (OIDC)",
+        "JWT",
+        "Audit logging"
       ]
     },
     {
       "group": "Frontend",
       "items": [
-        "Hotwire",
+        "React",
         "JavaScript",
         "Vue.js",
         "Ember.js",
-        "React"
+        "Hotwire (Turbo and Stimulus)",
+        "Tailwind CSS",
+        "htmx"
       ]
     },
     {
-      "group": "Infrastructure and DevEx",
+      "group": "Testing",
       "items": [
-        "Google Cloud",
-        "Cloud Functions",
-        "Azure",
-        "Kubernetes",
-        "CI/CD",
-        "Kamal",
-        "Docker",
-        "Helm",
-        "Observability"
+        "Test automation",
+        "End-to-end testing",
+        "Black-box testing",
+        "AI agent simulations",
+        "Mutation testing (mutmut)",
+        "Formal verification (Lean 4)",
+        "Property-based testing (Hypothesis)",
+        "Synthetic test data",
+        "pytest",
+        "Minitest"
       ]
     },
     {
-      "group": "Ways of working",
+      "group": "Leadership and ways of working",
       "items": [
-        "A/B experiments",
-        "Feature flags (Flipper)",
+        "Technical leadership",
+        "Engineering management",
+        "Hiring",
+        "Mentoring",
+        "Stakeholder management",
+        "Product engineering",
+        "Agile",
         "Shape Up",
+        "Spec-driven development",
         "AI-native delivery",
-        "AI SDLC transformation"
+        "AI SDLC transformation",
+        "A/B testing",
+        "Feature flags (Flipper)",
+        "Research and development"
       ]
     }
   ],
@@ -342,6 +481,7 @@
         "area": "Software Engineering & Internet Computing; Business Informatics"
       },
       "bullets": [],
+      "leads": [],
       "dates": "2022 - 2025"
     },
     {
@@ -360,6 +500,7 @@
         "area": "Information Technology"
       },
       "bullets": [],
+      "leads": [],
       "dates": "2016 - 2019"
     }
   ],
@@ -395,6 +536,7 @@
         "end": "2021-09"
       },
       "bullets": [],
+      "leads": [],
       "dates": "05/2018 - 09/2021"
     },
     {
@@ -410,6 +552,7 @@
         "end": "2017-07"
       },
       "bullets": [],
+      "leads": [],
       "dates": "11/2016 - 07/2017"
     }
   ],

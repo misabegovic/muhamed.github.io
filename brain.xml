@@ -18,7 +18,7 @@ permalink: /brain.xml
   {% for entry in sorted %}
   {% unless entry.hidden_until and entry.hidden_until > site.time %}
   <entry>
-    <title>{{ entry.title }}</title>
+    <title>{{ entry.title | xml_escape }}</title>
     <link href="{% if entry.url_external %}{{ entry.url_external }}{% else %}{{ site.url }}{{ entry.url }}{% endif %}"/>
     <updated>{{ entry.date | date_to_xmlschema }}</updated>
     <id>{{ site.url }}{{ entry.url }}</id>

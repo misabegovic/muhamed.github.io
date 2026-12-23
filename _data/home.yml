@@ -84,16 +84,19 @@ side_projects:
 stack:
   - group: What I build
     items:
+      - { name: AI agents }
       - { name: RAG }
       - { name: LLM pipelines }
       - { name: LLM evaluation }
       - { name: Structured outputs }
       - { name: Spec-driven development }
       - { name: Agent guardrails }
+      - { name: Access control (RBAC) }
       - { name: Harness extensions }
       - { name: Prompt-injection screening }
       - { name: Knowledge graphs }
       - { name: Data pipelines }
+      - { name: Data quality }
   - group: AI and agents
     items:
       - { name: Claude, icon: claude }
@@ -116,6 +119,7 @@ stack:
       - { name: C++, icon: cplusplus }
   - group: Frameworks and data
     items:
+      - { name: Django }
       - { name: Ruby on Rails, icon: rubyonrails }
       - { name: Sidekiq, icon: sidekiq }
       - { name: Ember.js, icon: emberdotjs }
@@ -129,6 +133,7 @@ stack:
       - { name: DuckDB, icon: duckdb }
       - { name: Microsoft Fabric }
       - { name: PySpark }
+      - { name: Power BI }
   - group: Infrastructure
     items:
       - { name: Docker, icon: docker }
@@ -137,6 +142,7 @@ stack:
       - { name: Google Cloud, icon: googlecloud }
       - { name: Azure }
       - { name: CI/CD }
+      - { name: GitHub Actions }
       - { name: Kamal }
 
 # Show marked placeholders for the quotes that do not exist yet.
@@ -168,9 +174,9 @@ services:
     format: A short assessment, then hands-on
     title: From proof of concept to production
     text: >-
-      Your proof of concept proved the idea. I take it from there to
-      production: reliable, maintainable, and easy for your team and its
-      agents to extend.
+      Your proof of concept proved the idea. I turn it into something your
+      company can rely on every day: maintainable, safe with your data, and
+      easy for your team and its agents to extend.
   - number: "03"
     name: Lead
     fits: When your team needs technical direction.
@@ -240,7 +246,7 @@ sections:
     title: What I work with.
     # The homepage shows the first two groups as one strip of pills, without
     # an intro paragraph (owner, 2026-11-22); the rest is this line.
-    more: Plus Ruby, Rails, Python, Go, Rust, TypeScript, PostgreSQL, Azure, Kubernetes and more.
+    more: Plus Python, Django, Ruby, Rails, Go, Rust, TypeScript, PostgreSQL, Azure, Microsoft Fabric, Kubernetes and more.
     more_link: { label: Full stack on my CV, url: /cv/#cv-skills }
 
 # How every engagement runs, as three steps under the services. Empty: the
@@ -262,23 +268,44 @@ capabilities:
     proofs:
       # No customer count (owner, 2026-10-26).
       - Took AI features in a hiring product from the first pitch to rollout for every customer, and measured the results.
+      - "Took over a proof of concept and, with my team, brought it to stable production: knowledge graphs, monitored data pipelines, and agents that enrich and classify data."
+      - Cut the LLM cost of an AI search by about 75 per cent with the team, by moving to a newer model that was just as accurate in tests.
       - Set up prompt management, evals and A/B experiments, so the team improved AI features with data instead of guesses.
       - Run my own AI product, where I try new ideas on real users first.
-      - "Took an inherited proof of concept to stable production: data pipelines, knowledge graphs and agents that enrich and classify data, with observability for the pipelines and the agents."
     proof:
       kicker: Where I try it first
       image: /images/projects/usput/home
       alt: The homepage of Usput.ba
       link: { label: "Usput.ba, my own AI product", url: /projects/usput/ }
+  - id: safe-data
+    title: AI agents that know who is asking.
+    text: >-
+      You get answers from your own company data, in plain language. Each
+      person, and each AI agent, sees what their role allows and nothing more.
+    proofs:
+      - Designed, built and shipped role-based access control (RBAC) for people and AI agents, down to single records and fields. Every query is checked before it runs, the way RuboCop checks Ruby code.
+      - Tested it with AI agents playing users in three invented worlds, from small to large. Broke the code on purpose to see if the tests would notice, and proved the core access rules mathematically.
+      - Built the admin console in Django. Business teams decide who sees what without waiting for an engineer, and every change is logged.
+    # Made up, to show the idea at a glance: only is what the second person gets
+    # and the first does not.
+    proof:
+      kicker: Same question, two people
+      ask:
+        question: What is on this Friday?
+        answers:
+          - { who: "Ana, whose birthday it is", text: Team lunch at noon. }
+          - { who: "Ben, who is planning the party", text: Team lunch at noon., only: The surprise cake for Ana is at three. }
+      link: { label: How I give agents access, url: /brain/dont-give-your-ai-agent-the-master-key/ }
   - id: guardrails
     title: Teams that use coding agents safely.
     text: >-
       You get a team that ships faster with AI agents, with specs, decisions
       and architecture rules that keep the code in shape.
     proofs:
-      - Built the open-source tools I teach with, used to keep agent-written code aligned with its specs and architecture.
+      - Build, or help build, the open-source tools I teach with, which keep agent-written code aligned with its specs and architecture.
       - Set up spec-driven workflows where decisions are written down and checked against the code before it ships.
       - Introduced AI-native delivery in a project team, and helped a client's engineers bring AI into their own development lifecycle.
+      - Run several coding agents in parallel, each with a clear brief, and merge only what passes every test and a review.
     # The output on enola's page (_projects/enola.md), cut to its first lines.
     proof:
       kicker: Real output, shortened
@@ -298,7 +325,7 @@ capabilities:
     proofs:
       - "Led the integration of two products after an acquisition: one frontend, one shared database, and the two stacks brought step by step closer."
       - Brought data from 20+ outside systems into one model, so new integrations stopped costing new work elsewhere.
-      - Brought multiple data sources into one platform in a medallion architecture, with knowledge graphs on top.
+      - Brought multiple data sources into one platform in a medallion architecture, with knowledge graphs on top and a quality score that shows which records to rely on.
       - Designed a plans and permissions system that let product run billing experiments without developer time.
     proof:
       kicker: From the team
@@ -309,8 +336,10 @@ capabilities:
     text: >-
       You get a team that knows where it is going and ships on time.
     proofs:
-      - Led around 30 engineers across 7 time zones through 150 percent growth, without missing a deadline.
-      - Led a startup's engineering team through its acquisition, leading by building.
+      - Led around 30 engineers across 7 time zones through 150 per cent growth, without missing a deadline.
+      - Led two teams through a startup's acquisition, leading by building.
+      - Gave leadership build-or-buy advice in writing, with the cost and the limits of each option.
+      - Wrote guides for the people who test, run and extend what I build, so nobody has to depend on me.
     proof:
       kicker: From the team
       quote: Muhamed single-handedly managed the team collaboration consisting of 7+ timezones.

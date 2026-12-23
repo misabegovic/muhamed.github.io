@@ -4,8 +4,10 @@
 //   cv.json        the same CV in the JSON Resume schema (jsonresume.org)
 // Role dates come from data-start / data-end on each .role; roles done through
 // the company carry none. A role's place is the .place at the start of its
-// .about line, and the rest of that line is its summary. Run after every CV
-// change, alongside the PDF render (render-cv-pdf.js):
+// .about line, and the rest of that line is its summary. A bullet's leading
+// phrase set in <b> is kept beside the plain bullets (leads, same order), so
+// the /cv/ page can set it in bold too. Run after every CV change, alongside
+// the PDF render (render-cv-pdf.js):
 //   NODE_PATH=<dir with playwright-core> CHROME=<chromium> node .github/scripts/render-cv-data.js
 const { chromium } = require('playwright-core');
 const fs = require('fs');
@@ -35,6 +37,7 @@ function readCv() {
       nested,
       extra: { ...el.dataset },
       bullets: [...el.querySelectorAll('li')].map(text),
+      leads: [...el.querySelectorAll('li')].map((li) => text(li.querySelector('b'))),
     };
   };
   const section = (name) => [...document.querySelectorAll('section')].find((s) => text(s.querySelector('h2')).startsWith(name));
@@ -51,6 +54,7 @@ function readCv() {
     title: text(header.querySelector('.title')),
     summary: text(document.querySelector('.lead')),
     contact: header.querySelector('.contact').innerHTML.split(/<br[^>]*>/).map((l) => l.replace(/<[^>]+>/g, '').trim()).filter(Boolean),
+    key_skills: section('Key skills') ? [...section('Key skills').querySelectorAll('.keys span')].map(text) : [],
     experience: roles('Experience'),
     skills: [...skills.querySelectorAll('.hat')].map((hat) => ({
       group: text(hat).replace(/:$/, ''),
@@ -81,7 +85,7 @@ function jsonResume(cv) {
   // 2026-11-25): its organisation is the company itself.
   const company = cv.experience.find((r) => !r.nested);
   const work = cv.experience.map((r) => ({
-    name: r.at || (r.nested && company ? company.at : ''), position: r.title, location: r.location, startDate: r.start, endDate: r.end || undefined,
+    name: r.at || (r.nested && company ? company.at : ''), position: r.title, location: r.location || undefined, startDate: r.start || undefined, endDate: r.end || undefined,
     summary: r.summary || undefined, highlights: r.bullets,
   }));
   return {
