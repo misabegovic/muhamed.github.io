@@ -1,6 +1,7 @@
 {%- comment -%}
   A piece of proof beside a claim (owner, 2026-11-22): a picture of a
-  product, real output, or a sentence from a recommendation on the site.
+  product, real output, a sentence from a recommendation on the site, or one
+  question asked by two people with the answer each of them gets (ask).
   Pass it as p (from _data/home.yml, capabilities: proof). An image is src
   without the width and extension (name-800.webp); a quote names its
   testimonial by id.
@@ -15,6 +16,14 @@
   <div class="pm-code proof-code">
     {% if p.label %}<p class="pm-code-label">{{ p.label }}</p>{% endif %}
     <pre tabindex="0"><code>{{ p.code | strip | xml_escape }}</code></pre>
+  </div>
+  {% elsif p.ask %}
+  <div class="proof-ask">
+    <p class="ask-question">{{ p.ask.question }}</p>
+    <dl>
+      {% for a in p.ask.answers %}<div><dt>{{ a.who }}</dt><dd>{{ a.text }}{% if a.only %} <strong>{{ a.only }}</strong>{% endif %}</dd></div>
+      {% endfor %}
+    </dl>
   </div>
   {% elsif p.quote %}
   {% assign t = site.data.home.testimonials | where: "id", p.by | first %}

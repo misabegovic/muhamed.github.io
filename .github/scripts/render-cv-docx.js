@@ -47,8 +47,9 @@ function head(title, at, dates, indent) {
 }
 
 const about = (text, indent) => para(run(text, { color: INK2 }), { indent: indent ? { left: indent } : undefined });
-const bullet = (text, nested) => new Paragraph({
-  children: [run(text)], numbering: { reference: nested ? 'nested' : 'bullets', level: 0 }, spacing: { before: 0, after: 40 },
+// The first words of a bullet are in bold, as in the PDF.
+const bullet = (text, nested, lead = '') => new Paragraph({
+  children: [...(lead ? [run(lead, { bold: true })] : []), run(text.slice(lead.length))], numbering: { reference: nested ? 'nested' : 'bullets', level: 0 }, spacing: { before: 0, after: 40 },
 });
 
 function role(r) {
@@ -56,7 +57,7 @@ function role(r) {
   const out = [head(r.title, r.at, r.dates, indent)];
   const line = [r.location, r.summary].filter(Boolean).join(' · ');
   if (line) out.push(about(line, indent));
-  for (const b of r.bullets || []) out.push(bullet(b, r.nested));
+  (r.bullets || []).forEach((b, i) => out.push(bullet(b, r.nested, (r.leads || [])[i])));
   return out;
 }
 
@@ -75,6 +76,8 @@ const children = [
   para(contact, { spacing: { before: 0, after: 120 } }),
   section('Summary'),
   para(run(cv.summary)),
+  section('Key skills'),
+  para(run(cv.key_skills.join(', '))),
   section('Experience'),
   ...cv.experience.flatMap(role),
   section('Skills'),

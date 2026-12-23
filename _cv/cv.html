@@ -24,11 +24,13 @@
    people do. The conventions they and recruiters expect: name, title and
    contact first, no photo, standard section names, and for each role its
    title and employer with its dates on the same line, then the place and
-   what the employer is, then the work. Skills are comma-separated lists. No
-   ligatures, so every word is extracted letter by letter. */
+   what the employer is, then the work. Skills are comma-separated lists: the
+   few to see first under the summary, all of them after the roles. Bold is
+   kept for the few lines that matter most in a role, so a page can be
+   skimmed. No ligatures, so every word is extracted letter by letter. */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: var(--paper); }
-body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.4; font-variant-ligatures: none; }
+body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.37; font-variant-ligatures: none; }
 header { padding-bottom: 3.6mm; }
 h1 { font-size: 24pt; line-height: .95; margin: 0 0 2.4mm; font-weight: 800; letter-spacing: -.03em; word-spacing: .12em; }
 .title { font-size: 11pt; font-weight: 650; margin: 0; }
@@ -38,32 +40,40 @@ h1 { font-size: 24pt; line-height: .95; margin: 0 0 2.4mm; font-weight: 800; let
 .contact br:not(.row) + span::before { content: " · "; color: var(--ink-3); }
 .contact b { color: var(--ink); font-weight: 650; }
 .contact a { color: inherit; text-decoration: none; }
-h2 { font-size: 12pt; font-weight: 800; letter-spacing: -.02em; margin: 0 0 1.5mm; padding-top: 1.4mm; border-top: 3px solid var(--ink); break-after: avoid; }
-section + section { margin-top: 4mm; }
+h2 { font-size: 12pt; font-weight: 800; letter-spacing: -.02em; word-spacing: .08em; margin: 0 0 1.2mm; padding-top: 1.2mm; border-top: 3px solid var(--ink); break-after: avoid; }
+section + section { margin-top: 2.6mm; }
 /* The recommendations start a page of their own: the CV proper is the pages before it. */
 section.letters { break-before: page; }
 /* A role may run over a page end, between two bullets, so no page ends half
    empty: its heading, dates and description stay with the first bullet. */
-.role { margin-bottom: 2.3mm; }
+.role { margin-bottom: 1.6mm; }
 .role h3, .about:not(:last-child) { break-after: avoid; }
 li { break-inside: avoid; }
 /* A list never leaves its last bullet alone at the top of the next page. */
 li:nth-last-child(2) { break-after: avoid; }
-.role h3 { font-size: 10.6pt; margin: 0; font-weight: 750; letter-spacing: -.01em; }
+.role h3 { font-size: 10.6pt; margin: 0; font-weight: 750; letter-spacing: -.01em; word-spacing: .05em; }
 .role h3 .at { font-weight: 400; color: var(--ink-2); }
 /* Dates sit on the title's line, at the right edge: the column a reader scans. */
 .head { display: flex; justify-content: space-between; align-items: baseline; column-gap: 4mm; break-after: avoid; }
 .dates { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .about { color: var(--ink-2); font-size: 8.6pt; margin: .3mm 0 .9mm; }
-.nested { margin: 1.4mm 0 2.4mm 4mm; }
-.nested .role { padding-top: 1.6mm; border-top: 1px solid var(--line); margin-bottom: 1.6mm; }
+.nested { margin: 1.2mm 0 1.9mm 4mm; }
+.nested .role { padding-top: 1mm; border-top: 1px solid var(--line); margin-bottom: 1mm; }
 /* The dot is an inline box at the start of the item's first line, with a
    hanging indent. Nothing here is positioned: Chromium writes positioned
    boxes to the PDF after everything else, which put every bullet after all
    the headings in the file's own text order. */
 ul { margin: .4mm 0 0; padding: 0; list-style: none; }
-li { margin: 0 0 .6mm; padding-left: 3.6mm; text-indent: -3.6mm; }
+li { margin: 0 0 .45mm; padding-left: 3.6mm; text-indent: -3.6mm; }
 li::before { content: ""; display: inline-block; width: 1.05mm; height: 1.05mm; margin: 0 1.85mm 0 .7mm; vertical-align: .22em; border-radius: 50%; background: var(--ink-3); }
+/* Drawn in a little, so a bold phrase takes no more room than plain text; the
+   word spacing keeps the spaces visible to text extractors (pdftotext -raw
+   ran the words together without it). */
+li b { font-weight: 650; letter-spacing: -.012em; word-spacing: .04em; }
+/* A key skill is never split over two lines: a break after the hyphen in
+   "Event-driven" reaches a text extractor as two words. */
+.keys { margin: 0; }
+.keys span { white-space: nowrap; }
 /* One line of text per group, "Name: a, b, c": a parser never separates a
    group's name from its skills. The section is not split over a page end. */
 section:has(.skill) { break-inside: avoid; }
@@ -100,29 +110,38 @@ main a { white-space: nowrap; }
     <p class="lead">I make software and lead the teams that make it, and have for ten years. Lately that means AI features in hiring software and data pipelines with AI agents; before that, SaaS products in Ruby on Rails and trading systems in C++. I work with agents writing the code and engineers reviewing it, and I build open-source tools that keep that code reliable.</p>
   </section>
   <section>
+    <h2>Key skills</h2>
+    <p class="keys"><span>Python</span>, <span>Django</span>, <span>Ruby on Rails</span>, <span>TypeScript</span>, <span>Node.js</span>, <span>React</span>, <span>PostgreSQL</span>, <span>AI agents</span>, <span>LLMs</span>, <span>RAG</span>, <span>MCP</span>, <span>Data pipelines</span>, <span>Event-driven architecture</span>, <span>Access control (RBAC)</span>, <span>Azure</span>, <span>Google Cloud</span>, <span>Kubernetes</span>, <span>CI/CD</span>, <span>Technical leadership</span></p>
+  </section>
+  <section>
     <h2>Experience</h2>
     <div class="role" data-start="2024-01">
       <div class="head"><h3>Staff Engineer and Founder <span class="at">· Isabegovic Muhamed e.U.</span></h3> <span class="dates">01/2024 - Present</span></div>
-      <p class="about"><span class="place">Vienna, Austria</span> · My own company. Since 2025 I have worked through it on B2B contracts as a staff engineer and technical lead. It also runs my product Usput.ba and RubyConf Austria, and it ran EuRuKo 2024 while I was at Meisterlabs. The work is grouped below.</p>
+      <p class="about"><span class="place">Vienna, Austria</span> · My own company. Since 2025 I have worked through it on B2B contracts as a staff engineer and technical lead. It also runs my product Usput.ba and RubyConf Austria, and it ran EuRuKo 2024 while I was at Meisterlabs. The work is below.</p>
     </div>
     <div class="nested">
       <div class="role">
         <h3>A data platform with AI agents, from proof of concept to production</h3>
-        <p class="about">As staff engineer, working inside a client's team through an engineering consultancy.</p>
+        <p class="about">As staff engineer in a client's team, through a consultancy. People and AI agents ask about company data in plain language.</p>
         <ul>
-          <li>Took over a proof-of-concept data platform with AI agents and, with my team, brought it to stable production, with observability for its pipelines and agents. Worked inside the client's team and helped set its technical direction.</li>
-          <li>Built the data pipelines on Azure and Microsoft Fabric in a medallion architecture: PySpark notebooks combine the sources, and knowledge graphs in FalkorDB are built on the result.</li>
-          <li>Built AI agents on OpenAI models in Microsoft Foundry that enrich and classify the data. They make fast, typed decisions through OpenAI's Decisions API and reach the graph and the data as tools through MCP servers.</li>
-          <li>Introduced AI-native delivery in my team: agents write the code; engineers shape the work and review the result. Helped the client's engineers bring AI into their own development lifecycle.</li>
+          <li><b>Took over a proof of concept and, with my team, brought it to stable production</b>, with observability for its pipelines and agents. Helped set the client's technical direction, including build-or-buy advice for leadership.</li>
+          <li><b>Designed, built and shipped role-based access control (RBAC) for people and AI agents</b>: each sees only the records and fields their role allows. RuboCop-style cops enforce this on every query, using FalkorDB's native parser.</li>
+          <li><b>Black-box tested it end to end with simulated users</b>: Claude Haiku agents in three invented worlds, small to large. Checked the tests with mutation testing (mutmut) and formally verified the core RBAC rules in Lean 4.</li>
+          <li><b>Built its admin console from scratch in Python, Django and PostgreSQL</b>, with Microsoft Entra ID single sign-on. Business teams decide who sees what, without an engineer or a release, and every change is logged.</li>
+          <li><b>Cut the LLM cost of AI search by about 75%</b> with the team, by moving to a newer model, just as accurate in tests.</li>
+          <li>Built AI agents that enrich and classify the data, on OpenAI models in Microsoft Foundry. They make typed decisions through OpenAI's Decisions API, and query the data and a knowledge graph through MCP servers.</li>
+          <li>Built the data pipelines with PySpark on Azure and Microsoft Fabric (medallion architecture), and the knowledge graphs in FalkorDB. A data quality score, also shown in Power BI, tells people and agents which records to rely on.</li>
+          <li>Built a developer platform: one command runs the full system on a laptop, so changes can be tried in minutes.</li>
+          <li>Introduced AI-native delivery in my team: agents write the code, engineers shape and review it, and nothing merges until it passes every test and security scan in GitHub Actions. Helped the client's engineers bring AI into their work.</li>
         </ul>
       </div>
       <div class="role">
         <h3>AI features in hiring software</h3>
         <p class="about">As AI product developer for a large applicant tracking system, on Rails and Ember.js.</p>
         <ul>
-          <li>Owned AI features from pitch and spec to rollout and measurement, working in Shape Up.</li>
-          <li>Shipped a feature that requests missing information to all customers: it detects what an application is missing, drafts a short questionnaire for the candidate with an LLM, saves the answers to the application and re-runs screening.</li>
-          <li>Rebuilt AI screening on the product's trigger system, so recruiters can screen at any stage and save criteria on job templates. Backfilled every company and rolled it out to all customers behind Flipper feature flags.</li>
+          <li><b>Owned AI features end to end</b>, from pitch and spec to rollout and measurement, working in Shape Up.</li>
+          <li>Shipped to all customers a feature that asks candidates for missing information: it detects what an application is missing, drafts a short questionnaire with an LLM, saves the answers to the application and re-runs screening.</li>
+          <li><b>Rebuilt AI screening</b> on the product's trigger system, so recruiters can screen at any stage and save criteria on job templates. Backfilled every company and rolled it out to all customers behind Flipper feature flags.</li>
           <li>Moved the prompts for the AI features into Langfuse, with datasets, LLM judges and live scoring of production traffic. Ran A/B experiments there between prompt and model versions and promoted the winners.</li>
           <li>Shipped a customer-requested feature that moves candidates automatically according to the screening outcome. Made screening wait for CV parsing, so no candidate is screened before their CV has been read.</li>
         </ul>
@@ -135,21 +154,21 @@ main a { white-space: nowrap; }
         <h3>Technical lead through an acquisition</h3>
         <p class="about">At a seed-stage AI startup in recruiting, acquired shortly after I joined.</p>
         <ul>
-          <li>Led two teams, one on our Rails product and one on the acquirer's Node.js/TypeScript product, and owned delivery jointly with a product manager.</li>
-          <li>Merged the two products after the acquisition: a single Vue.js frontend, one shared database for clients and login sessions, and common ATS integrations, with new functionality shipped behind Flipper flags.</li>
+          <li><b>Led two teams</b>, one on our Rails product and one on the acquirer's Node.js/TypeScript product, and owned delivery jointly with a product manager.</li>
+          <li><b>Merged the two products after the acquisition</b>: a single Vue.js frontend, one shared database for clients and login sessions, and common ATS integrations, with new functionality shipped behind Flipper flags.</li>
           <li>Co-built and maintained the event-driven system on Redis Pub/Sub that connects the two stacks and that new functionality is built on, with Google Cloud Tasks as a fallback and to manage workload.</li>
-          <li>Built the data pipelines that import jobs, candidates and applications from 20+ applicant tracking systems, normalise them into one model and pass them on to the AI features. The AI features worked the same for every client, and adding a new ATS needed no new code elsewhere.</li>
+          <li>Built the data pipelines that import jobs, candidates and applications from 20+ applicant tracking systems, normalise them into one data model and pass them on to the AI features. The AI features worked the same for every client, and adding a new ATS needed no new code elsewhere.</li>
           <li>Introduced spec-driven development: features are written up as specs and agreed first, then implemented with coding agents and reviewed by engineers.</li>
-          <li>Owned DevOps and CI/CD on Google Cloud, including monitoring and observability for the parts my teams ran. Ran integration and background jobs on Google Cloud Functions, triggered by events, queues or a schedule.</li>
+          <li>Owned DevOps and CI/CD on Google Cloud, including monitoring and observability for the parts my teams ran. Ran serverless integration and background jobs on Google Cloud Functions, triggered by events, queues or a schedule.</li>
         </ul>
       </div>
       <div class="role" data-under="founder">
         <h3>Founder and AI Engineer <span class="at">· <a href="https://usput.ba">Usput.ba</a></span></h3>
-        <p class="about">A travel guide to Bosnia and Herzegovina with thousands of visits a month, which I build and run alone on Rails and Hotwire, deployed with Kamal. It is where I first try AI features with real users, behind Flipper flags.</p>
+        <p class="about">A travel guide to Bosnia and Herzegovina with thousands of visits a month, which I build and run on Rails and Hotwire, deployed with Kamal. It is where I first try AI features with real users.</p>
         <ul>
-          <li>Built retrieval-augmented generation (RAG) on pgvector: descriptions, audio-tour scripts and itineraries are written from records retrieved from a places API and the site's own database, not from the model's memory.</li>
+          <li>Built retrieval-augmented generation (RAG): descriptions and audio-tour scripts start from records in a places API and the site's own database.</li>
           <li>Built the LLM layer on RubyLLM with schema-enforced structured output, layered retries, JSON repair and versioned prompts, configured for OpenAI, Anthropic and Google Gemini models.</li>
-          <li>Wrote an MCP server in plain Ruby, with tests and a rule-based validator that catches invented details in the records the model creates.</li>
+          <li>Built an MCP server in Ruby on the official SDK, and a rule-based validator that flags places the model made up.</li>
         </ul>
       </div>
       <div class="role">
@@ -165,7 +184,7 @@ main a { white-space: nowrap; }
       <div class="head"><h3>Senior Software Engineer <span class="at">· Meisterlabs</span></h3> <span class="dates">11/2021 - 12/2024</span></div>
       <p class="about"><span class="place">Vienna, Austria</span> · Maker of MindMeister and MeisterTask. I worked on MindMeister and the accounts system, in Rails and React, with MySQL and Sidekiq.</p>
       <ul>
-        <li>Proposed, designed and built a plans and permissions system shared by Accounts, MindMeister and MeisterTask. It replaced feature checks hardcoded across the apps, so the product team could set up plans and run billing experiments without developer time.</li>
+        <li><b>Proposed, designed and built a plans and permissions system</b> shared by Accounts, MindMeister and MeisterTask. It replaced feature checks hardcoded across the apps, so the product team could set up plans and run billing experiments without developer time.</li>
         <li>Built MindMeister product features for three years, behind Flipper feature flags, and ran A/B experiments across markets: pricing and plans, paywalls and upgrade prompts, onboarding and sign-up, and new features before release.</li>
         <li>Maintained, monitored and expanded the Kubernetes setup for MindMeister: its dashboards, metrics and alerts, the Helm charts and deployment configuration, and new services and environments. Split backend and frontend deployments into separate pipelines, so the frontend went from weekly releases tied to the backend to daily ones.</li>
       </ul>
@@ -174,7 +193,7 @@ main a { white-space: nowrap; }
       <div class="head"><h3>Engineering Manager <span class="at">· Experfy</span></h3> <span class="dates">10/2019 - 07/2021</span></div>
       <p class="about"><span class="place">Remote</span> · An ATS for tech and data-science hiring: three Ember.js apps on a Ruby on Rails monolith, with PostgreSQL on Kubernetes. I had joined as a junior engineer in 2016 and returned to lead engineering.</p>
       <ul>
-        <li>Led the engineering team as it grew from about 12 to about 30 engineers across backend, frontend and DevOps, fully remote across seven time zones. I reported to the founders.</li>
+        <li><b>Led the engineering team as it grew from about 12 to about 30 engineers</b> across backend, frontend and DevOps, fully remote across seven time zones. I reported to the founders.</li>
         <li>Formed an architecture committee; its members became the tech leads I trusted to shape the work and lead delivery.</li>
         <li>Stayed hands-on: built core backend features and the recruiter and candidate dashboards, reviewed code, and worked on the API between the Ember.js apps and the Rails monolith, framework upgrades, database and performance, and on infrastructure and CI/CD with the DevOps engineer.</li>
         <li>Agreed priorities, timelines and trade-offs with the founders, product, design and sales, and ran sprint, roadmap and release planning, retrospectives and the rules for code review.</li>
@@ -185,7 +204,7 @@ main a { white-space: nowrap; }
       <div class="head"><h3>C++ Software Engineer <span class="at">· Marvelsoft</span></h3> <span class="dates">01/2018 - 09/2019</span></div>
       <p class="about"><span class="place">Tuzla, Bosnia and Herzegovina</span> · Fintech building real-time trading software.</p>
       <ul>
-        <li>Built trading algorithms and worked on the traders' analytics platform, in C++ on a real-time actor-model system (C++ Actor Framework).</li>
+        <li><b>Built trading algorithms</b> and worked on the traders' analytics platform, in C++ on a real-time actor-model system (C++ Actor Framework).</li>
         <li>Built a Python test environment that emulated markets and trading systems, to test algorithms without live markets.</li>
       </ul>
     </div>
@@ -196,13 +215,14 @@ main a { white-space: nowrap; }
   </section>
   <section>
     <h2>Skills</h2>
-    <p class="skill"><b class="hat">Product and AI:</b> <span class="chips"><span>LLM features</span>, <span>AI agents</span>, <span>RAG</span>, <span>LLM evaluation</span>, <span>Structured outputs</span>, <span>Decision models</span>, <span>Prompt management</span>, <span>Langfuse</span>, <span>MCP</span>, <span>RubyLLM</span>, <span>OpenAI SDK</span>, <span>Microsoft Foundry</span>, <span>pgvector</span></span></p>
-    <p class="skill"><b class="hat">Architecture and leadership:</b> <span class="chips"><span>Software architecture</span>, <span>Technical leadership</span>, <span>Spec-driven development</span>, <span>Event-driven architecture</span>, <span>Data modelling</span>, <span>Research and development</span></span></p>
-    <p class="skill"><b class="hat">Data:</b> <span class="chips"><span>Data engineering</span>, <span>Knowledge graphs</span>, <span>Data integration</span>, <span>Medallion architecture</span>, <span>Microsoft Fabric</span>, <span>PySpark</span>, <span>FalkorDB</span></span></p>
-    <p class="skill"><b class="hat">Backend:</b> <span class="chips"><span>Ruby on Rails</span>, <span>Ruby</span>, <span>Node.js</span>, <span>TypeScript</span>, <span>Go</span>, <span>Rust</span>, <span>Python</span>, <span>C++</span>, <span>PostgreSQL</span>, <span>MySQL</span>, <span>Redis</span>, <span>Sidekiq</span></span></p>
-    <p class="skill"><b class="hat">Frontend:</b> <span class="chips"><span>Hotwire</span>, <span>JavaScript</span>, <span>Vue.js</span>, <span>Ember.js</span>, <span>React</span></span></p>
-    <p class="skill"><b class="hat">Infrastructure and DevEx:</b> <span class="chips"><span>Google Cloud</span>, <span>Cloud Functions</span>, <span>Azure</span>, <span>Kubernetes</span>, <span>CI/CD</span>, <span>Kamal</span>, <span>Docker</span>, <span>Helm</span>, <span>Observability</span></span></p>
-    <p class="skill"><b class="hat">Ways of working:</b> <span class="chips"><span>A/B experiments</span>, <span>Feature flags (Flipper)</span>, <span>Shape Up</span>, <span>AI-native delivery</span>, <span>AI SDLC transformation</span></span></p>
+    <p class="skill"><b class="hat">Generative AI:</b> <span class="chips"><span>AI agents</span>, <span>Large language models (LLMs)</span>, <span>Retrieval-augmented generation (RAG)</span>, <span>Model Context Protocol (MCP)</span>, <span>AI agent orchestration</span>, <span>LLM evaluation</span>, <span>Prompt engineering</span>, <span>Prompt management</span>, <span>Structured outputs</span>, <span>Decision models</span>, <span>Vector search</span>, <span>OpenAI SDK</span>, <span>Anthropic Claude</span>, <span>Google Gemini</span>, <span>Microsoft Foundry (Azure AI Foundry)</span>, <span>Langfuse</span>, <span>RubyLLM</span>, <span>AI coding agents (Claude Code)</span></span></p>
+    <p class="skill"><b class="hat">Backend and architecture:</b> <span class="chips"><span>Python</span>, <span>Django</span>, <span>Django REST Framework</span>, <span>Ruby on Rails</span>, <span>Ruby</span>, <span>TypeScript</span>, <span>Node.js</span>, <span>Go</span>, <span>Rust</span>, <span>C++</span>, <span>SQL</span>, <span>PostgreSQL</span>, <span>pgvector</span>, <span>MySQL</span>, <span>Redis</span>, <span>Sidekiq</span>, <span>REST APIs</span>, <span>Microsoft Graph API</span>, <span>Software architecture</span>, <span>System design</span>, <span>Distributed systems</span>, <span>Event-driven architecture</span>, <span>Data modelling</span></span></p>
+    <p class="skill"><b class="hat">Data:</b> <span class="chips"><span>Data engineering</span>, <span>ETL</span>, <span>Microsoft Fabric</span>, <span>PySpark (Apache Spark)</span>, <span>Data lakehouse</span>, <span>Medallion architecture</span>, <span>Knowledge graphs</span>, <span>Graph databases</span>, <span>FalkorDB</span>, <span>Cypher</span>, <span>Data integration</span>, <span>Data quality</span>, <span>Data governance</span>, <span>Power BI</span></span></p>
+    <p class="skill"><b class="hat">Cloud and DevOps:</b> <span class="chips"><span>Microsoft Azure</span>, <span>Google Cloud (GCP)</span>, <span>Kubernetes</span>, <span>Docker</span>, <span>Helm</span>, <span>Kamal</span>, <span>CI/CD</span>, <span>GitHub Actions</span>, <span>DevSecOps</span>, <span>Serverless</span>, <span>Cloud Functions</span>, <span>Azure Container Apps</span>, <span>Azure Key Vault</span>, <span>Platform engineering</span>, <span>Observability</span></span></p>
+    <p class="skill"><b class="hat">Security:</b> <span class="chips"><span>Role-based access control (RBAC)</span>, <span>Authentication and authorisation</span>, <span>Identity and access management (IAM)</span>, <span>Microsoft Entra ID (Azure AD)</span>, <span>Single sign-on (SSO)</span>, <span>OAuth 2.0</span>, <span>OpenID Connect (OIDC)</span>, <span>JWT</span>, <span>Audit logging</span></span></p>
+    <p class="skill"><b class="hat">Frontend:</b> <span class="chips"><span>React</span>, <span>JavaScript</span>, <span>Vue.js</span>, <span>Ember.js</span>, <span>Hotwire (Turbo and Stimulus)</span>, <span>Tailwind CSS</span>, <span>htmx</span></span></p>
+    <p class="skill"><b class="hat">Testing:</b> <span class="chips"><span>Test automation</span>, <span>End-to-end testing</span>, <span>Black-box testing</span>, <span>AI agent simulations</span>, <span>Mutation testing (mutmut)</span>, <span>Formal verification (Lean 4)</span>, <span>Property-based testing (Hypothesis)</span>, <span>Synthetic test data</span>, <span>pytest</span>, <span>Minitest</span></span></p>
+    <p class="skill"><b class="hat">Leadership and ways of working:</b> <span class="chips"><span>Technical leadership</span>, <span>Engineering management</span>, <span>Hiring</span>, <span>Mentoring</span>, <span>Stakeholder management</span>, <span>Product engineering</span>, <span>Agile</span>, <span>Shape Up</span>, <span>Spec-driven development</span>, <span>AI-native delivery</span>, <span>AI SDLC transformation</span>, <span>A/B testing</span>, <span>Feature flags (Flipper)</span>, <span>Research and development</span></span></p>
   </section>
   <section>
     <h2>Projects</h2>

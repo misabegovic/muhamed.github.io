@@ -12,8 +12,9 @@ details:
   Build:
     get:
       - A senior engineer who owns the work from spec to production, without a full-time hire.
-      - Features built the way your codebase already works, with tests and a clean hand-over.
+      - Features built the way your codebase already works, in Python and Django, Ruby on Rails or TypeScript, with tests and a clean hand-over.
       - "AI features where they help your product: grounded in your data, with structured outputs and evals."
+      - AI agents that work on your own data, and show each person only what that person is allowed to see.
     email:
       label: Email about a build
       subject: A build for our team
@@ -22,6 +23,8 @@ details:
   Production:
     get:
       - "A system that runs in production: tested, observable, deployed through CI/CD, with the cases the demo skipped handled."
+      - Access control for your people and your AI agents, with an admin console your business teams run themselves.
+      - "Lower model costs: newer models measured against the one you run, on accuracy and cost, before anything is switched."
       - An architecture your team can keep building on, with its decisions written down and its rules checked in CI.
       - "A codebase set up AI-native: agents work from specs and architecture rules, so extending it stays fast and reliable."
       - A hand-over your engineers can run and extend without me.
@@ -33,6 +36,7 @@ details:
     get:
       - Technical direction and architecture decisions, written down so the team can follow them.
       - "Delivery that holds: planning, priorities and unblocking, together with product."
+      - "Build-or-buy decisions in writing: what each option costs, what it can't do, and a clear recommendation."
       - Support for your engineers, and help hiring the people you need next.
     email:
       label: Email about leading your team
@@ -57,7 +61,7 @@ details:
       - "A knowledge base your people and agents both work from: specs, decisions and architecture rules, across your whole development lifecycle."
       - Coding agents set up for your codebase, with guardrails they cannot bypass and architecture rules checked in CI.
       - "AI features in your product that hold up in production: grounded in your data, with structured outputs, evals and observability."
-      - "Set up with the tools I build: enola and its gems today, tabula, taha and the empty-shell repository they ship in as they open, and taught to your team, with enola-guides as the reference."
+      - "Set up with the tools I build or help build, and taught to your team: enola and its gems today, then tabula, taha and empty-shell as they open. enola-guides is the reference."
     outcome: Your team ends up with a working setup in its own repositories, and knows how to keep it running.
     email:
       label: Email about going AI-native

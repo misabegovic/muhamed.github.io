@@ -505,7 +505,7 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
 .stack-strip { padding-block: clamp(2.75rem, 2rem + 2.5vw, 4rem); }
 .stack-title { margin-bottom: 1.5rem; font-size: var(--t-h3); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
 .stack-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-/* The CV's skills: a group's name beside its pills. */
+/* The CV's full list of skills: a group's name beside its skills. */
 .stack { border-top: 3px solid var(--ink); }
 .stack-group { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr); gap: 0.75rem 2rem; align-items: baseline; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
 .stack dt { font-weight: 750; }
@@ -541,6 +541,14 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
 .proof-shot { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1rem 2rem -1.25rem rgb(20 20 20 / 0.3); }
 .proof-code pre { padding: 0.85rem 0.9rem 0.95rem; font-size: 0.6875rem; white-space: pre-wrap; overflow-wrap: break-word; }
 .proof-code .pm-code-label { padding: 0.55rem 0.9rem; font-size: 0.6875rem; }
+/* One question, two people, two answers: the question as a sent message, the
+   answers as replies. */
+.proof-ask { display: grid; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--t-small); line-height: 1.45; }
+.ask-question { justify-self: end; max-width: 16rem; padding: 0.6rem 0.9rem; border-radius: 1rem 1rem 0.25rem 1rem; background: var(--yellow); color: var(--on-yellow); font-weight: 650; }
+.proof-ask dl { display: grid; gap: 0.9rem; margin: 0; }
+.proof-ask dt { margin-bottom: 0.3rem; font-size: 0.8125rem; font-weight: 700; color: var(--ink-3); }
+.proof-ask dd { max-width: 17rem; margin: 0; padding: 0.6rem 0.9rem; border-radius: 1rem 1rem 1rem 0.25rem; background: var(--tint); }
+.proof-ask strong { font-weight: 700; }
 .proof-quote { display: grid; gap: 0.9rem; }
 .proof-quote blockquote { font-size: var(--t-body); font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
 .proof-quote blockquote::before { content: "\201C"; display: block; height: 1.6rem; font-size: 2.75rem; font-weight: 800; line-height: 1; color: var(--yellow); }
@@ -910,6 +918,12 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
 /* CV: the PDF's content in one column, for people and parsers alike. */
 .cv-page > * { max-width: 52rem; }
 .cv-title { margin-top: 0.75rem; font-size: var(--t-h3); font-weight: 750; letter-spacing: -0.02em; }
+/* The skills to see first, under the summary; the full list is further down. */
+.cv-keys { gap: 0.45rem; margin-top: 1.5rem; }
+.cv-keys li { padding: 0.35rem 0.75rem; font-size: 0.875rem; }
+.cv-page .stack { border-top: 0; }
+.cv-page .stack-group { padding-block: 0.9rem; }
+.cv-page .stack dd { font-size: 1rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .cv-contact, .cv-formats { margin-top: 1rem; font-size: var(--t-small); color: var(--ink-3); }
 .cv-formats { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
 .cv-group { margin: 1.25rem 0 -0.5rem calc(clamp(1rem, 3vw, 2rem) + clamp(1rem, 2vw, 1.5rem) + 3px); font-size: var(--t-small); font-weight: 650; color: var(--ink-2); }
@@ -925,6 +939,9 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
 .cv-meta:empty { display: none; }
 .cv-summary { color: var(--ink-2); }
 .cv-role .proofs { gap: 0.6rem; margin-top: 0.25rem; }
+/* As wide as the line above them, so a bullet does not end on one word. */
+.cv-role .proofs li { max-width: none; text-wrap: pretty; }
+.cv-role .proofs strong { font-weight: 700; }
 .cv-quote { margin: 1.25rem 0 0; padding: 1.25rem 1.5rem; background: var(--tint, #f3f3f1); border-radius: var(--radius); }
 .cv-quote footer { margin-top: 0.75rem; font-size: var(--t-small); color: var(--ink-3); }
 /* Wide screens: the dates and the place get their own column, so a reader
@@ -1698,14 +1715,14 @@ a:hover .arr-down { transform: translateY(2px); }
   .post .prose { max-width: none; }
   .post .prose { font-size: inherit; }
   .cv-section { margin-top: 1.25rem; }
-  .cv-role { padding-block: 0.6rem; gap: 0.3rem; }
+  .cv-role { display: flex; flex-direction: column; padding-block: 0.6rem; gap: 0.3rem; }
   .feature-head, .capability-head, .about-card, .month-name { position: static; }
   .quotes-hint { display: none; }
   /* The dark band prints as it is drawn: its text is light. */
   .community, .community-photo::after, .event-stats dt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .month, .family, .event, .proof { break-inside: avoid; }
   h1, h2, h3, .cv-heading { break-after: avoid; }
-  .cv-role h3, .cv-meta { break-after: avoid; }
+  .cv-role h3, .cv-meta, .stack dt { break-after: avoid; }
   .proofs li, .quote, .cv-quote, figure, pre, blockquote, tr, .card, .project-card { break-inside: avoid; }
   a { text-decoration-color: currentColor; }
   .proofs li::before, .family-part::before, mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
