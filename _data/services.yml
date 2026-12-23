@@ -12,7 +12,7 @@ details:
   Build:
     get:
       - A senior engineer who owns the work from spec to production, without a full-time hire.
-      - Features built the way your codebase already works, in Python and Django, Ruby on Rails or TypeScript, with tests and a clean hand-over.
+      - Features built the way your codebase already works, in Ruby on Rails, TypeScript or Python (Django), with tests and a clean hand-over.
       - "AI features where they help your product: grounded in your data, with structured outputs and evals."
       - AI agents that work on your own data, and show each person only what that person is allowed to see.
     email:
