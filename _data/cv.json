@@ -11,12 +11,12 @@
     "x.com/m_isabegovic"
   ],
   "key_skills": [
-    "Python",
-    "Django",
     "Ruby on Rails",
     "TypeScript",
     "Node.js",
     "React",
+    "Python",
+    "Django",
     "PostgreSQL",
     "AI agents",
     "LLMs",
@@ -58,7 +58,8 @@
       "extra": {},
       "bullets": [
         "Took over a proof of concept and, with my team, brought it to stable production, with observability for its pipelines and agents. Helped set the client's technical direction, including build-or-buy advice for leadership.",
-        "Designed, built and shipped role-based access control (RBAC) for people and AI agents: each sees only the records and fields their role allows. RuboCop-style cops enforce this on every query, using FalkorDB's native parser.",
+        "Designed, built and shipped role-based access control (RBAC) for people and AI agents, per record and field.",
+        "Built a custom Cypher query rewriter to enforce it, in Python on top of FalkorDB's own C parser. Before each query runs, RuboCop-style cops check its abstract syntax tree (AST), and correct or refuse what the role does not allow.",
         "Black-box tested it end to end with simulated users: Claude Haiku agents in three invented worlds, small to large. Checked the tests with mutation testing (mutmut) and formally verified the core RBAC rules in Lean 4.",
         "Built its admin console from scratch in Python, Django and PostgreSQL, with Microsoft Entra ID single sign-on. Business teams decide who sees what, without an engineer or a release, and every change is logged.",
         "Cut the LLM cost of AI search by about 75% with the team, by moving to a newer model, just as accurate in tests.",
@@ -70,6 +71,7 @@
       "leads": [
         "Took over a proof of concept and, with my team, brought it to stable production",
         "Designed, built and shipped role-based access control (RBAC) for people and AI agents",
+        "Built a custom Cypher query rewriter to enforce it",
         "Black-box tested it end to end with simulated users",
         "Built its admin console from scratch in Python, Django and PostgreSQL",
         "Cut the LLM cost of AI search by about 75%",
@@ -307,13 +309,13 @@
     {
       "group": "Backend and architecture",
       "items": [
-        "Python",
-        "Django",
-        "Django REST Framework",
         "Ruby on Rails",
         "Ruby",
         "TypeScript",
         "Node.js",
+        "Python",
+        "Django",
+        "Django REST Framework",
         "Go",
         "Rust",
         "C++",
@@ -345,6 +347,8 @@
         "Graph databases",
         "FalkorDB",
         "Cypher",
+        "Query rewriting",
+        "Abstract syntax trees (ASTs)",
         "Data integration",
         "Data quality",
         "Data governance",

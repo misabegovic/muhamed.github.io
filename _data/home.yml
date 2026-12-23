@@ -119,7 +119,6 @@ stack:
       - { name: C++, icon: cplusplus }
   - group: Frameworks and data
     items:
-      - { name: Django }
       - { name: Ruby on Rails, icon: rubyonrails }
       - { name: Sidekiq, icon: sidekiq }
       - { name: Ember.js, icon: emberdotjs }
@@ -127,6 +126,7 @@ stack:
       - { name: Vue.js, icon: vuedotjs }
       - { name: Hotwire }
       - { name: Node.js }
+      - { name: Django }
       - { name: Redis }
       - { name: PostgreSQL, icon: postgresql }
       - { name: MySQL, icon: mysql }
@@ -246,7 +246,7 @@ sections:
     title: What I work with.
     # The homepage shows the first two groups as one strip of pills, without
     # an intro paragraph (owner, 2026-11-22); the rest is this line.
-    more: Plus Python, Django, Ruby, Rails, Go, Rust, TypeScript, PostgreSQL, Azure, Microsoft Fabric, Kubernetes and more.
+    more: Plus Ruby, Rails, TypeScript, Python, Django, Go, Rust, PostgreSQL, Azure, Microsoft Fabric, Kubernetes and more.
     more_link: { label: Full stack on my CV, url: /cv/#cv-skills }
 
 # How every engagement runs, as three steps under the services. Empty: the
@@ -283,7 +283,8 @@ capabilities:
       You get answers from your own company data, in plain language. Each
       person, and each AI agent, sees what their role allows and nothing more.
     proofs:
-      - Designed, built and shipped role-based access control (RBAC) for people and AI agents, down to single records and fields. Every query is checked before it runs, the way RuboCop checks Ruby code.
+      - Designed, built and shipped role-based access control (RBAC) for people and AI agents, down to single records and fields.
+      - Built a custom query rewriter to enforce it, on top of FalkorDB's own C parser. Before each query runs, RuboCop-style cops check its syntax tree (AST), and correct or refuse what the role does not allow.
       - Tested it with AI agents playing users in three invented worlds, from small to large. Broke the code on purpose to see if the tests would notice, and proved the core access rules mathematically.
       - Built the admin console in Django. Business teams decide who sees what without waiting for an engineer, and every change is logged.
     # Made up, to show the idea at a glance: only is what the second person gets
