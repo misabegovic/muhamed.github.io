@@ -239,22 +239,23 @@ a:hover .arr { transform: translateX(3px); }
 .skip:focus { top: 1rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
-/* First screen */
+/* First screen: the greeting, and beside it his conference badge, hanging
+   into the page on its lanyard (owner, 2026-12-23; until then the portrait
+   filled the right half of the screen). The colours stay calm: yellow is on
+   the lanyard, the stroke under his name and the button, and nowhere else. */
 
-.hero { padding-block: clamp(2.5rem, 1.25rem + 3.5vw, 4.75rem) clamp(4rem, 2rem + 5vw, 7rem); }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
-  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
-  align-items: center;
-}
-.hero-title {
-  font-size: var(--t-h1);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
+/* The badge is drawn 304 units wide and --u is one unit, so it scales as one
+   piece, also with the reader's own text size. --drop is the way from the
+   header down to the card, --cast the long shadow under it. The badge never
+   gets wider than a phone, and does not widen the page when it swings. */
+.hero { --u: min(clamp(0.04375rem, 0.19vw, 0.05625rem), 0.235vw); --drop: calc(92 * var(--u)); --cast: 0 18px 26px -18px; overflow-x: clip; }
+/* Phones: everything on one centre line, the badge first. */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero-copy { display: grid; justify-items: center; margin-top: 1.75rem; text-align: center; }
+.hero-title { font-size: min(10.3vw, 4rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; white-space: nowrap; }
+/* Large type: a finer stroke, close under the letters. */
+.hero-title mark { --sh: 0.2em; margin-inline: -0.1em; background-position: 0 88%; }
+.hero-lead { margin-top: 0.8rem; font-size: clamp(1.25rem, 1rem + 1.25vw, 2rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink-2); }
 /* The highlighter is drawn by hand: a tilted, uneven stroke under the words,
    in both schemes (owner, 2026-11-22; it sat behind the words in the light
    scheme until then, and light letters cannot sit on yellow in the dark
@@ -280,26 +281,17 @@ mark {
   mark.to-draw { background-size: 0% var(--sh); }
   mark.to-draw.is-drawn { background-size: 100% var(--sh); transition: background-size 0.8s var(--draw) 0.15s; }
 }
-/* The lead is one sentence, in ink; the rest of the paragraph sits under it,
-   smaller and grey, so the first screen reads in three steps (2026-11-21). */
-.hero-lead { margin-top: 1.75rem; max-width: 36rem; font-size: var(--t-lead); line-height: 1.55; color: var(--ink); text-wrap: pretty; }
-/* The rest of the paragraph: one sentence a row, each with a link to where
-   the page shows it (owner, 2026-11-22; one grey paragraph until then). */
-.hero-rows { max-width: 40rem; margin-top: 1.5rem; border-top: 1px solid var(--line); }
-.hero-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.25rem 1.5rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
-.hero-rows a { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--t-small); font-weight: 650; color: var(--ink); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
-.hero-rows a:hover { text-decoration-color: var(--ink); }
-.hero-rows + .hero-actions { margin-top: 1.75rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.75rem; margin-top: 2.25rem; }
 /* The two text links stay together: when there is no room beside the button, both move to the next row. */
 .hero-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.75rem; }
-/* Between the phone layout and the desktop one the text column is much taller
-   than the small portrait, so the portrait starts level with the headline
-   and does not float mid-column. */
-@media (min-width: 701px) and (max-width: 960px) { .hero-grid { align-items: start; } }
-/* The greeting stays on one line down to 320px. */
-@media (max-width: 400px) { .hero-title { font-size: clamp(2rem, 10.4vw, 2.5rem); } }
-/* So does a project's name with no space to break at (hunt.rubyconf.at ran 15 px past a 320 px screen). */
+.hero-copy .hero-actions { justify-content: center; gap: 0.75rem 1.75rem; margin-top: 1.5rem; }
+/* The gap gives way on the smallest phones, so the two links stay side by side. */
+.hero-copy .hero-links { justify-content: center; gap: 0 clamp(0.75rem, 40vw - 7.25rem, 1.75rem); }
+.hero-copy .button { min-height: 3.25rem; }
+/* The page's yellow underline would be a fourth yellow thing here. */
+.hero-copy .text-link { min-height: 2.75rem; text-decoration-color: #b8b8b2; text-decoration-thickness: 1.5px; }
+.hero-copy .text-link:hover { text-decoration-color: currentColor; }
+/* A project's name with no space to break at stays on the screen (hunt.rubyconf.at ran 15 px past a 320 px screen). */
 @media (max-width: 400px) { .project-title { font-size: clamp(2rem, 10.4vw, 2.5rem); overflow-wrap: break-word; } }
 .availability { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1.75rem; font-size: var(--t-small); color: var(--ink-3); }
 .dot { position: relative; top: -0.05em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px rgb(31 157 85 / 0.16); flex: none; }
@@ -307,47 +299,84 @@ mark {
 @keyframes dot-breathe { 0% { box-shadow: 0 0 0 0 rgb(31 157 85 / 0.5); } 70%, 100% { box-shadow: 0 0 0 9px rgb(31 157 85 / 0); } }
 @media (prefers-reduced-motion: no-preference) { .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: dot-breathe 2.6s ease-out infinite; } }
 
-/* The caption sits below the photo and overlaps only its bottom edge, so it
-   never covers the face, whatever its height. */
-.portrait { position: relative; }
-.portrait img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 30%;
-  border-radius: var(--radius);
-  background: var(--dark);
-}
-.portrait figcaption {
+/* The dot stands in the line here, so it stays with the first word when the line wraps. */
+.hero-copy .availability { display: block; margin-top: 0.75rem; text-wrap: balance; }
+.hero-copy .dot { display: inline-block; margin-right: 0.6rem; }
+
+/* The rest of the paragraph: one sentence a column, each under the link to
+   where the page shows it (owner, 2026-11-22). */
+.hero-rows { display: grid; margin-block: 2.5rem 2rem; }
+.hero-rows li { padding-block: 0.75rem 1.25rem; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+.hero-rows li > span { display: block; margin-top: 0.25rem; text-wrap: balance; }
+.hero-rows li > span > span { white-space: nowrap; }
+.hero-rows a { display: flex; align-items: center; gap: 0.5rem; width: fit-content; min-height: 2.75rem; color: var(--ink); font-size: var(--t-body); font-weight: 700; text-decoration: none; }
+.hero-rows a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
+
+/* .hang is the lanyard with all that hangs on it, and turns about a point
+   above the page. .badge is the card, and turns a little more, about its
+   slot. badge.js moves --turn, --tilt and --pull. */
+.hang { --turn: 0deg; --tilt: 0deg; --pull: 0px; position: relative; z-index: 1; order: -1; justify-self: center; width: calc(304 * var(--u)); padding-top: var(--drop); translate: 0 var(--pull); rotate: var(--turn); transform-origin: 50% -15rem; }
+/* White card in both schemes, as a real one would be. */
+.badge {
   position: relative;
-  margin: -1.75rem 1.25rem 0 -1.5rem;
-  display: grid;
-  gap: 0.1rem;
-  padding: 1rem 1.25rem;
-  background: var(--paper);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35);
-  font-size: var(--t-small);
-  line-height: 1.35;
-  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  height: calc(394 * var(--u));
+  padding: calc(46 * var(--u)) calc(16 * var(--u)) 0;
+  border-radius: calc(28 * var(--u));
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(40 36 28 / 0.14), 0 1px 2px rgb(40 36 28 / 0.06), 0 10px 20px -8px rgb(40 36 28 / 0.12), var(--cast) rgb(40 36 28 / 0.26);
+  color: #141414;
+  rotate: calc(2deg + var(--tilt));
+  transform-origin: 50% calc(24 * var(--u));
 }
-.portrait strong { color: var(--ink); font-size: 1.0625rem; font-weight: 750; }
-/* Wide screens: the portrait fills the right of the first screen, from the
-   header down and out to the edge (owner, 2026-11-22). The hero clips what
-   a scrollbar's width would push past the edge. On very wide screens the
-   hero grows, so the crop keeps the whole face. */
-@media (min-width: 961px) {
-  .hero { padding-block: 0; overflow: hidden; overflow: clip; }
-  .hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; gap: clamp(2.5rem, 1rem + 4vw, 5rem); }
-  .hero-copy { align-self: center; padding-block: clamp(3rem, 1.5rem + 4vw, 5rem); }
-  .portrait { margin-right: calc((100vw - min(100vw - var(--pad) * 2, var(--wrap))) / -2); min-height: 36rem; }
-  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-position: 50% 22%; }
-  .portrait figcaption { position: absolute; left: -1.75rem; bottom: 2.25rem; min-width: 17rem; margin: 0; padding: 1.1rem 1.4rem; }
-  .hero + .section-rule { border-top: 0; }
+.badge-slot { position: absolute; top: calc(17 * var(--u)); left: calc(50% - 30 * var(--u)); width: calc(60 * var(--u)); height: calc(13 * var(--u)); border-radius: 99px; background: #f0f0ee; box-shadow: inset 0 0 0 1px rgb(40 36 28 / 0.12), inset 0 2px 3px rgb(40 36 28 / 0.16); }
+/* The photo fills its frame from side to side, so his face is in the middle
+   and both shoulders run out of the picture (owner, 2026-12-23). */
+.badge-photo { width: 100%; height: auto; aspect-ratio: 1; border-radius: calc(12 * var(--u)); }
+.badge-role { margin: auto; font-size: calc(31 * var(--u)); font-weight: 800; line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
+/* The lanyard ends in the slot. Each strap is a ribbon, a line of stitches,
+   and the ribbon again, a little narrower. */
+.lanyard { position: absolute; top: calc(var(--drop) - 294 * var(--u)); left: calc(72 * var(--u)); width: calc(160 * var(--u)); height: calc(330 * var(--u)); overflow: visible; pointer-events: none; }
+.strap { fill: none; stroke: var(--yellow); }
+.strap-ribbon { stroke-width: 27; }
+.strap-stitch { stroke-width: 22; stroke: #b98f00; stroke-dasharray: 2.6 1.8; }
+.strap-inner { stroke-width: 20.6; }
+.strap-front { filter: drop-shadow(0.5px 1px 1.5px rgb(90 68 0 / 0.3)); }
+.strap text { display: none; fill: #a07c00; stroke: none; font: 700 10.5px/1 var(--font); letter-spacing: 0.02em; }
+.clip { filter: drop-shadow(0 1px 1.2px rgb(40 36 28 / 0.22)); }
+/* It arrives with one gentle swing that dies away; the card lags behind the
+   ribbon. Pulled or brushed by the mouse, it is moved by badge.js. */
+@keyframes hang-in { 0% { rotate: 5deg; } 25% { rotate: -2.6deg; } 50% { rotate: 1.3deg; } 75% { rotate: -0.5deg; } 100% { rotate: 0deg; } }
+@keyframes badge-in { 0% { rotate: 2deg; } 14% { rotate: 5deg; } 39% { rotate: 0.1deg; } 64% { rotate: 3deg; } 88% { rotate: 1.6deg; } 100% { rotate: 2deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hang { animation: hang-in 2.6s ease-in-out both; }
+  .badge { animation: badge-in 2.6s ease-in-out both; }
+  .hang.is-loose, .is-loose .badge { animation: none; }
 }
-@media (min-width: 1700px) { .portrait { min-height: 42rem; } }
-@media (min-width: 2000px) { .portrait { min-height: 50rem; } }
-@media (min-width: 2400px) { .portrait { min-height: 58rem; } }
+.can-pull .badge { cursor: grab; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.can-pull .badge:active { cursor: grabbing; }
+
+/* From a tablet up: the greeting on the left, the badge on the right. The
+   widths in these queries are in em, so with a larger text size the layout
+   changes before anything gets too tight. */
+@media (min-width: 47.5em) {
+  .hero { --u: calc(0.0216rem + 0.0545vw); --drop: calc(108 * var(--u)); --cast: 0 36px 56px -24px; }
+  .hero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 3.4vw, 3rem); }
+  .hero-copy { grid-column: span 2; align-self: end; justify-items: start; margin-top: 0; padding-top: 2.5rem; text-align: left; }
+  .hero-title { max-width: 6em; margin-left: -0.04em; font-size: clamp(4.25rem, 7vw, 6.25rem); line-height: 1; letter-spacing: -0.045em; white-space: normal; }
+  .hero-lead { margin-top: 1.5rem; }
+  .hero-copy .hero-actions { justify-content: flex-start; margin-top: 2rem; }
+  .hero-copy .availability { margin-top: 1.25rem; }
+  .hang { order: 0; justify-self: end; margin-right: 0.5rem; }
+  .strap text { display: inline; }
+  .hero-rows { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: inherit; margin-block: 2.25rem 2rem; border-top: 1px solid var(--line); }
+  .hero-rows li { padding-block: 0.6rem 0; border: 0; font-size: var(--t-small); }
+}
+@media (min-width: 56.25em) { .hang { justify-self: center; margin-right: 0; } }
+@media (min-width: 75em) { .hero { --u: 0.0625rem; } .hero-rows { column-gap: 2.5rem; } }
+/* Tall windows: a longer lanyard and more air. */
+@media (min-width: 75em) and (min-height: 62.5em) { .hero { --drop: calc(152 * var(--u)); } .hero-rows { margin-block: 4rem 3rem; } }
 
 /* Event logos */
 
@@ -708,7 +737,7 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
   .rails-facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
 }
 
-/* Community, dark to match the portrait */
+/* Community, the dark band */
 
 .community { background: var(--dark); color: var(--on-dark); padding-block: var(--section); }
 .community :focus-visible { outline-color: var(--yellow); }
@@ -1207,24 +1236,12 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
 .contact-facts dt { font-weight: 700; }
 .contact-facts dd { margin: 0; color: var(--ink-2); }
 
-/* Tablets keep the two-column hero and services down to 700px. */
+/* Tablets keep the two-column services down to 700px. */
 @media (max-width: 700px) {
   /* The longest contact button stays on one line. */
   .contact-option .button { font-size: 1rem; }
-  .hero-grid,
   .services,
   .closing-grid { grid-template-columns: 1fr; }
-  /* Phones: the portrait is a small round photo beside the greeting, so the
-     face is on the first screen (owner, 2026-11-22). The copy's children
-     join the grid; everything but the greeting spans both columns. */
-  .hero-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; }
-  .hero-copy { display: contents; }
-  .hero-copy > * { grid-column: 1 / -1; }
-  .hero-copy > .hero-title { grid-column: 1; grid-row: 1; }
-  .portrait { grid-column: 2; grid-row: 1; }
-  .portrait img { width: 4.5rem; height: 4.5rem; aspect-ratio: 1; border-radius: 50%; object-position: 50% 28%; }
-  .portrait figcaption { display: none; }
-  .hero-rows li { grid-template-columns: 1fr; }
   /* A service is a compact row: its name, when it fits, and an arrow. */
   .services { gap: 0; }
   .service { border-top: 1px solid var(--line); }
@@ -1315,7 +1332,6 @@ a:hover > .family-name span, a:hover > div > .family-name span { text-decoration
   .quote-more summary,
   .closing-mail,
   .about-links a,
-  .hero-rows a,
   .foot .webring-nav .webring-btn { min-height: 44px; }
   .quote-more summary,
   .closing-mail,
@@ -1634,7 +1650,11 @@ a:hover .arr-down { transform: translateY(2px); }
 
   /* Depth: shadows do not show on a dark page, so edges are drawn. The dark
      band and the footer are only a step darker than the page. */
-  :where([data-scheme="dark"]) .portrait figcaption { border: 1px solid var(--line); }
+  :where([data-scheme="dark"]) .badge { background: #f1f0ec; box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), var(--cast) rgb(0 0 0 / 0.7); }
+  :where([data-scheme="dark"]) .badge-slot { background: var(--paper); box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.5); }
+  :where([data-scheme="dark"]) .badge-photo { filter: brightness(0.95); }
+  :where([data-scheme="dark"]) .hero-copy .text-link { text-decoration-color: #6b6b65; }
+  :where([data-scheme="dark"]) .hero-copy .text-link:hover { text-decoration-color: currentColor; }
   :where([data-scheme="dark"]) .community { border-block: 1px solid var(--line); }
   :where([data-scheme="dark"]) .community-home { border-top: 0; }
   :where([data-scheme="dark"]) .foot { border-top: 1px solid var(--line); }
@@ -1674,6 +1694,7 @@ a:hover .arr-down { transform: translateY(2px); }
   .page-intro a, .prose a, .project-text a, .contact-nomail a, .brand-facts a, .cv-contact a, .about-links a { background: none; }
   /* Backgrounds are removed, so a button needs an edge to read as one. */
   .button { border: 1px solid ButtonText; }
+  .badge, .badge-slot { border: 1px solid CanvasText; }
   .theme button[aria-pressed="true"] { outline: 2px solid ButtonText; outline-offset: -2px; }
   .proofs li::before, .family-part::before { background: CanvasText; }
   .menu a span, .menu-stroke { background: none; }
@@ -1726,7 +1747,8 @@ a:hover .arr-down { transform: translateY(2px); }
   .proofs li, .quote, .cv-quote, figure, pre, blockquote, tr, .card, .project-card { break-inside: avoid; }
   a { text-decoration-color: currentColor; }
   .proofs li::before, .family-part::before, mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  mark { animation: none; }
+  /* Printed right after loading, too: the stroke is there and the badge hangs still. */
+  mark, .hero-title mark, .page-title mark, .hang, .badge { animation: none; }
   mark.to-draw { background-size: 100% var(--sh); }
   /* Every service prints open, where the browser lets a stylesheet open one; site.js opens them before printing everywhere else. */
   .offer::details-content { content-visibility: visible; block-size: auto; }
