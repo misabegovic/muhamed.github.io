@@ -1691,6 +1691,8 @@ a:hover .arr-down { transform: translateY(2px); }
    system highlight, since the drawn stroke is removed there. */
 @media (forced-colors: active) {
   mark { background: Mark; color: MarkText; }
+  /* The mark is a full box here: room for the comma in the line above. */
+  .hero-title { line-height: 1.2; }
   .page-intro a, .prose a, .project-text a, .contact-nomail a, .brand-facts a, .cv-contact a, .about-links a { background: none; }
   /* Backgrounds are removed, so a button needs an edge to read as one. */
   .button { border: 1px solid ButtonText; }
