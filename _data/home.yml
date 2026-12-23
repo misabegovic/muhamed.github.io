@@ -1,9 +1,10 @@
 # Everything the homepage says. Edit the words here; the layout reads them.
 # A list left empty hides its section.
 
-# The caption beside the portrait in the first screen.
+# What the badge in the first screen says under his photo.
 person:
-  # One form everywhere, as on the CV and the LinkedIn headline.
+  # One form everywhere, as on the CV and the LinkedIn headline. Two words fill
+  # the badge: a longer title needs a smaller size there (.badge-role in site.css).
   role: Staff Engineer
 
 # Under every post and note: the portrait, the name, this sentence and the
@@ -25,9 +26,9 @@ hero:
   # About, and Vienna in the line under the buttons; the lead is just what he
   # does (owner, 2026-11-21). How I help is the link below it and the
   # services section.
-  # lead: the first sentence, set apart in ink. rows: the rest, one sentence
-  # a row, each with a link to where the page shows it (owner, 2026-11-22;
-  # one paragraph until then). The sentences are unchanged.
+  # lead: the first sentence, under the greeting. rows: the rest, one sentence
+  # a column, each under the link to where the page shows it (owner,
+  # 2026-11-22; one paragraph until then). The sentences are unchanged.
   lead: >-
     I make software for a living.
   rows:

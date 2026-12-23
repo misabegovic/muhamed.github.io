@@ -18,7 +18,7 @@ Ship images at the size they are shown, as WebP: about 3× the CSS size for logo
 
 ## The portrait and the brand kit
 
-The portrait has two masters in `brand/`: `muhamed-isabegovic-amber.jpg` (in use) and `muhamed-isabegovic-original.jpg` (the dark studio original). Every other copy is made from them; to switch, run from the repository root:
+The portrait has two masters in `brand/`: `muhamed-isabegovic-amber.jpg` (in use) and `muhamed-isabegovic-original.jpg` (the dark studio original). Every other copy is made from them, except the photo on the homepage's badge: `images/portrait-stone-{320,640,960}.webp` is the studio original on a stone-coloured backdrop, prepared by hand. To switch, run from the repository root:
 
 ```
 python3 .github/scripts/render-profile-images.py original   # or amber
