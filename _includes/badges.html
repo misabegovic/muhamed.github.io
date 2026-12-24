@@ -1,5 +1,5 @@
 {%- comment -%}
-The right side of the first screen: his conference badges, all on one hook (owner, 2026-12-24). His own hangs in front; behind it are those of the three conferences he organises (_data/badge.yml), close to the real ones where there was one: at EuRuKo the crew's badge said Staff, as his title does, and RubyConf Austria greeted with Servus on a white piano. A tap or the button turns the front one over; a tap on another one, on its small mark below or on its sticker brings that one to the front (assets/badge.js, assets/badge.css). Without the script his own simply hangs in front. The sides that do not show are inert, so nobody hears or reaches what cannot be seen.
+The right side of the first screen: his conference badges, all on one hook (owner, 2026-12-24). His own hangs in front; behind it are those of the three conferences he organises (_data/badge.yml), close to the real ones where there was one: at EuRuKo the crew's badge said Staff, as his title does, and RubyConf Austria greeted with Servus above a white piano ruled with staves, with the agenda and its code on the back. A tap or the button turns the front one over; a tap on another one, on its small mark below or on its sticker brings that one to the front (assets/badge.js, assets/badge.css). Without the script his own simply hangs in front. The sides that do not show are inert, so nobody hears or reaches what cannot be seen.
 {%- endcomment %}
 {%- assign art = site.baseurl | append: "/images/badge" -%}
 {%- capture hand %}<span class="hand" aria-hidden="true"><i></i><i></i></span>{% endcapture -%}
@@ -65,9 +65,8 @@ The right side of the first screen: his conference badges, all on one hook (owne
             <img class="euruko-word" fetchpriority="low" src="{{ art }}/euruko-word-white.svg" alt="{{ e.name }}" width="166" height="41" draggable="false">
             <p class="badge-foot">Organiser, {{ e.place }} {{ e.year }}</p>
             {%- when "rubyconf" %}
-            <p class="servus" lang="de-AT">Servus</p>
-            <div class="piano"><svg viewBox="0 0 264 240" aria-hidden="true"><defs><clipPath id="piano-lid"><path id="piano-shape" d="M12 0H92C138 0 152 26 162 56C171 84 190 95 216 101C248 108 264 128 264 160V228a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12V12A12 12 0 0 1 12 0Z"/></clipPath></defs><use href="#piano-shape" fill="#fff"/><path clip-path="url(#piano-lid)" d="M0 28.5H264M0 44.5H264M0 60.5H264M0 76.5H264M0 92.5H264M0 108.5H264M0 124.5H264M0 140.5H264M0 156.5H264M0 172.5H264M0 188.5H264M0 204.5H264M0 220.5H264" stroke="#c9ccd6"/></svg>{{ hand }}</div>
-            <p class="badge-ticket">Organiser</p>
+            <img class="print" fetchpriority="low" src="{{ art }}/rubyconf-front.svg" alt="Servus, organiser" width="304" height="428" draggable="false">
+            {{ hand }}
             <p class="badge-foot">{{ e.name }} {{ e.year }}, {{ e.place }}</p>
             {%- when "goatconf" %}
             <img class="goat-word" fetchpriority="low" src="{{ art }}/goatconf-word-yellow.svg" alt="{{ e.name }}" width="556" height="118" draggable="false">
@@ -79,14 +78,19 @@ The right side of the first screen: his conference badges, all on one hook (owne
           </div>
           <div class="badge-face badge-back" inert>
             {{ slot }}
+            {%- assign address = e.url | remove: "https://" | remove: "www." | remove: "/" %}
+            {%- if e.id == "rubyconf" %}
+            <img class="print" fetchpriority="low" src="{{ art }}/rubyconf-back.svg" alt="See what we are up to: the agenda, as a QR code" width="304" height="428" draggable="false">
+            <a class="back-logo" href="{{ e.url }}" draggable="false"><img fetchpriority="low" src="{{ art }}/rubyconf-word-white.svg" alt="{{ address }}" width="212" height="68" draggable="false"></a>
+            <p class="badge-foot">{{ e.role }}</p>
+            {%- else %}
             <p class="back-title">{{ e.name }} <span>{{ e.year }}</span></p>
             <p class="back-row">{{ e.role }} <span>{{ e.place }}</span></p>
-            <a class="back-row" href="{{ e.url }}" draggable="false"><span>{{ e.url | remove: "https://" | remove: "www." | remove: "/" }}</span>{{ arr }}</a>
+            <a class="back-row" href="{{ e.url }}" draggable="false"><span>{{ address }}</span>{{ arr }}</a>
+            {%- endif %}
             {%- case e.id %}
             {%- when "euruko" %}
             <img class="back-art" fetchpriority="low" src="{{ art }}/euruko-coffee-goat.webp" alt="" width="320" height="415" draggable="false">
-            {%- when "rubyconf" %}
-            <img class="back-art" fetchpriority="low" src="{{ art }}/rubyconf-mark.svg" alt="" width="65" height="68" draggable="false">
             {%- when "goatconf" %}
             <img class="back-art" fetchpriority="low" src="{{ art }}/goatconf-coin.svg" alt="" width="300" height="300" draggable="false">
             {%- endcase %}
