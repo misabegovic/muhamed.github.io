@@ -1,0 +1,18 @@
+# What is printed on the badges in the homepage's first screen (_includes/badges.html).
+# Facts and words as in the homepage's community section and on the About page;
+# the two he attended are in the post From zero to one.
+# Each event's own artwork is in images/badge/, its colours are in assets/badge.css,
+# both under its id.
+
+# One badge each, behind his own.
+organised:
+  - { id: euruko, name: EuRuKo, year: 2024, place: Sarajevo, role: Organised, url: "https://2024.euruko.org" }
+  - { id: rubyconf, name: RubyConf Austria, year: 2026, place: Vienna, role: Founded and organised, url: "https://www.rubyconf.at/" }
+  - { id: goatconf, name: GoatConf, year: 2027, place: Tuzla, role: Founding and organising, url: "https://goatconf.com/" }
+
+# Stickers on the back of his own badge, beside those of the three above. A new
+# one needs a line here, its sticker in _includes/badges.html and its place on
+# the card in assets/badge.css.
+attended:
+  - { id: euruko-2023, name: EuRuKo, year: 2023, place: Vilnius }
+  - { id: viennarb, name: Vienna.rb, place: Vienna }
