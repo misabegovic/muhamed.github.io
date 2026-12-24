@@ -4,7 +4,7 @@
 # What the badge in the first screen says under his photo.
 person:
   # One form everywhere, as on the CV and the LinkedIn headline. Two words fill
-  # the badge: a longer title needs a smaller size there (.badge-role in site.css).
+  # the badge: a longer title needs a smaller size there (.badge-role in badge.css).
   role: Staff Engineer
 
 # Under every post and note: the portrait, the name, this sentence and the
@@ -31,6 +31,18 @@ hero:
   # 2026-11-22; one paragraph until then). The sentences are unchanged.
   lead: >-
     I make software for a living.
+  # What the lead changes into, one after the other and round again (owner,
+  # 2026-12-24). The lead comes back after each of them and stays longest, and
+  # it is the only one without the script, with less motion asked for and on
+  # paper. Facts from the About page and from the tools section below, no stack
+  # named, each short enough for one line on a phone.
+  # cue: badges opens the fan of badges beside it while the sentence is there.
+  also:
+    - { text: "I organise conferences, too.", cue: badges }
+    - { text: "I teach AI agents to behave." }
+    - { text: "I can’t walk past good coffee." }
+    - { text: "I like giving my tools away." }
+    - { text: "I won swimming gold as a kid." }
   rows:
     - text: >-
         For ten years that has meant everything from deciding what to build to

@@ -2,12 +2,12 @@
 {% capture arr %}<svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1.5 14 6l-5 4.5"/></svg>{% endcapture %}
 {% capture marked %}<mark>{{ h.hero.highlight }}</mark>{% endcapture %}
 <main id="main">
-  {%- comment -%} The first screen: the greeting, and beside it his conference badge on a lanyard that hangs into the page (owner, 2026-12-23): he organises conferences, and the crew's badge at one usually says Staff, as his title does. The badge can be pulled and swings back (assets/badge.js); without the script it simply hangs there. {%- endcomment %}
+  {%- comment -%} The first screen: the greeting, and beside it his conference badges on a lanyard that hangs into the page (owner, 2026-12-23 and 24). {%- endcomment %}
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 class="hero-title">{{ h.hero.title | replace: h.hero.highlight, marked }}</h1>
-        <p class="hero-lead">{{ h.hero.lead }}</p>
+        <p class="hero-lead"><span class="say say-main is-on">{{ h.hero.lead }}</span>{% for line in h.hero.also %} <span class="say"{% if line.cue %} data-cue="{{ line.cue }}"{% endif %}>{{ line.text }}</span>{% endfor %}</p>
         <div class="hero-actions">
           <a class="button" href="{{ h.hero.primary.url }}">{{ h.hero.primary.label }}{{ arr }}</a>
           <span class="hero-links">
@@ -17,32 +17,7 @@
         </div>
         <p class="availability"><span class="dot" aria-hidden="true"></span>{{ h.hero.availability }}</p>
       </div>
-      <div class="hang">
-        <div class="badge">
-          <span class="badge-slot" aria-hidden="true"></span>
-          <img class="badge-photo" src="{{ site.baseurl }}/images/portrait-stone-640.webp?v={{ '/images/portrait-stone-640.webp' | asset_digest }}" srcset="{{ site.baseurl }}/images/portrait-stone-320.webp?v={{ '/images/portrait-stone-320.webp' | asset_digest }} 320w, {{ site.baseurl }}/images/portrait-stone-640.webp?v={{ '/images/portrait-stone-640.webp' | asset_digest }} 640w, {{ site.baseurl }}/images/portrait-stone-960.webp?v={{ '/images/portrait-stone-960.webp' | asset_digest }} 960w" sizes="(min-width: 75em) 17rem, (min-width: 29.6em) 15.3rem, 51.7vw" alt="Muhamed Isabegovic" width="640" height="640" fetchpriority="high" draggable="false">
-          <p class="badge-role">{{ h.person.role }}</p>
-        </div>
-        <svg class="lanyard" viewBox="0 0 160 330" aria-hidden="true">
-          <defs>
-            <linearGradient id="lanyard-plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7f7f5"/><stop offset=".45" stop-color="#d9d9d5"/><stop offset=".55" stop-color="#c6c6c1"/><stop offset="1" stop-color="#e4e4e0"/></linearGradient>
-            <linearGradient id="lanyard-hook" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bdbdb8"/><stop offset=".3" stop-color="#f6f6f4"/><stop offset=".65" stop-color="#dadad6"/><stop offset="1" stop-color="#aeaea9"/></linearGradient>
-            <linearGradient id="lanyard-bend" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#3a3a36" stop-opacity="0"/><stop offset="1" stop-color="#3a3a36" stop-opacity=".5"/></linearGradient>
-            <linearGradient id="lanyard-under" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="266"><stop stop-color="#7a5c00" stop-opacity="0"/><stop offset="1" stop-color="#7a5c00" stop-opacity=".3"/></linearGradient>
-            <path id="lanyard-front" d="M4 0C26 106 64 186 77 272"/>
-            <path id="lanyard-back" d="M156 0C134 106 96 186 83 272"/>
-            <path id="lanyard-latch" d="M72.5 286a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z" stroke="#a3a39d" stroke-width=".75"/>
-          </defs>
-          <g class="strap"><use href="#lanyard-back" class="strap-ribbon"/><use href="#lanyard-back" class="strap-stitch"/><use href="#lanyard-back" class="strap-inner"/><use href="#lanyard-back" class="strap-ribbon" style="stroke:url(#lanyard-under)"/></g>
-          <g class="strap strap-front"><use href="#lanyard-front" class="strap-ribbon"/><use href="#lanyard-front" class="strap-stitch"/><use href="#lanyard-front" class="strap-inner"/><text dy=".34em"><textPath href="#lanyard-front" startOffset="82.7%" text-anchor="middle">muhamed.at</textPath></text></g>
-          <g class="clip">
-            <rect x="75.5" y="275" width="9" height="9" fill="url(#lanyard-hook)"/>
-            <rect x="59.5" y="261.5" width="41" height="15" rx="3" fill="url(#lanyard-plate)" stroke="#a3a39d" stroke-width=".75"/>
-            <use href="#lanyard-latch" fill="url(#lanyard-hook)"/><use href="#lanyard-latch" fill="url(#lanyard-bend)"/>
-            <circle cx="80" cy="292" r="3.4" fill="url(#lanyard-plate)" stroke="#a3a39d" stroke-width=".75"/>
-          </g>
-        </svg>
-      </div>
+      {% include badges.html %}
       {%- comment -%} The rest of the paragraph, each sentence under the link to where the page shows it (owner, 2026-11-22). The span keeps "open-source" from breaking at its hyphen. {%- endcomment -%}
       {% if h.hero.rows.size > 0 %}
       <ul class="hero-rows" role="list">

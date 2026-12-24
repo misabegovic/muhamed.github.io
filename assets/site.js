@@ -62,8 +62,9 @@
   applyTheme(stored());
 
   // In the header the theme control is one button that opens the three
-  // choices; a choice, Escape, a click elsewhere or a scroll closes it. In
-  // the phone menu the three are a row and the button is hidden.
+  // choices; a choice, Escape or a click elsewhere closes it, and so does
+  // reading on, when the header slides away. In the phone menu the three are
+  // a row and the button is hidden.
   const theme = document.querySelector(".theme");
   const themeToggle = theme && theme.querySelector(".theme-toggle");
   if (themeToggle) {
@@ -71,15 +72,24 @@
     const setThemeOpen = (open, returnFocus) => {
       theme.classList.toggle("is-open", open);
       themeToggle.setAttribute("aria-expanded", String(open));
-      if (open) theme.querySelector('[data-theme-set][aria-pressed="true"]').focus();
-      else if (returnFocus) themeToggle.focus();
+      // preventScroll: some browsers move the page to keep the focus clear of the sticky header, and the
+      // badge below looked as if it dropped with every click (owner, 2026-12-24).
+      if (open) theme.querySelector('[data-theme-set][aria-pressed="true"]').focus({ preventScroll: true });
+      else if (returnFocus) themeToggle.focus({ preventScroll: true });
     };
     themeToggle.addEventListener("click", () => setThemeOpen(!themeOpen(), false));
     theme.querySelectorAll("[data-theme-set]").forEach((b) => b.addEventListener("click", () => { if (themeOpen()) setThemeOpen(false, true); }));
     document.addEventListener("click", (e) => { if (themeOpen() && !theme.contains(e.target)) setThemeOpen(false, false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && themeOpen()) setThemeOpen(false, true); });
     theme.addEventListener("focusout", (e) => { if (themeOpen() && e.relatedTarget && !theme.contains(e.relatedTarget)) setThemeOpen(false, false); });
-    window.addEventListener("scroll", () => { if (themeOpen()) setThemeOpen(false, false); }, { passive: true });
+    // The arrow keys go from one choice to the next, and do not scroll the page under it.
+    theme.addEventListener("keydown", (e) => {
+      const way = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = [...theme.querySelectorAll("[data-theme-set]")], at = all.indexOf(document.activeElement);
+      if (!way || !themeOpen() || at < 0) return;
+      e.preventDefault();
+      all[(at + way + all.length) % all.length].focus({ preventScroll: true });
+    });
+    new MutationObserver(() => { if (themeOpen() && top.classList.contains("is-hidden")) setThemeOpen(false, false); }).observe(top, { attributeFilter: ["class"] });
   }
 
   // The stroke under a word further down the page draws itself when the word
@@ -97,6 +107,72 @@
       mark.classList.add("to-draw");
       seen.observe(mark);
     });
+  }
+
+  // The sentence under the greeting changes every few seconds (owner, 2026-12-24). The first one comes
+  // back after each of the others: it says what he does, and the text further down goes on from it. It
+  // waits while a mouse is on it, while it is out of sight, and for good once somebody has tapped it for
+  // the next one or has stopped it with the button that a keyboard finds there. Screen readers get all of
+  // them as one text. With less motion asked for the first one simply stays.
+  const lead = document.querySelector(".hero-lead");
+  const says = lead ? [...lead.querySelectorAll(".say")] : [];
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (says.length > 1 && !calm.matches) {
+    const all = document.createElement("span");
+    all.className = "visually-hidden";
+    all.textContent = says.map((say) => say.textContent).join(" ");
+    const stop = Object.assign(document.createElement("button"), { type: "button", className: "say-stop", textContent: "Stop the changing sentence" });
+    for (const say of says) {
+      say.setAttribute("aria-hidden", "true");
+      say.replaceChildren(...say.textContent.trim().split(/\s+/).flatMap((text, i) => {
+        const word = Object.assign(document.createElement("span"), { className: "say-word", textContent: text });
+        word.style.setProperty("--i", i);
+        return i ? [" ", word] : [word];
+      }));
+    }
+    lead.replaceChildren(all, ...says, stop);
+    lead.classList.add("is-live");
+
+    let at = 0, other = 0, still = false, over = false, inView = true, timer = 0;
+    const show = (next) => {
+      const from = says[at], to = says[next];
+      if (from === to) return;
+      const same = from.firstChild.textContent === to.firstChild.textContent;
+      for (const say of [from, to]) say.firstChild.classList.toggle("is-same", same);
+      // The new one waits below, wherever it was before.
+      to.classList.add("is-next");
+      void to.offsetWidth;
+      to.classList.remove("is-next");
+      from.classList.remove("is-on");
+      to.classList.add("is-on");
+      at = next;
+      document.dispatchEvent(new CustomEvent("saychange", { detail: to.dataset.cue }));
+    };
+    // The next of the others, and after the last one the first.
+    const following = () => show(at === says.length - 1 ? 0 : (other = (at || other % (says.length - 1)) + 1));
+    const wait = (ms) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!over && inView && !document.hidden && !calm.matches) { if (at) show(0); else following(); }
+        wait(at ? 4500 : 6500);
+      }, ms);
+    };
+    const hold = (on) => {
+      still = on;
+      stop.setAttribute("aria-pressed", String(on));
+      if (on) clearTimeout(timer); else wait(1500);
+    };
+    stop.setAttribute("aria-pressed", "false");
+    stop.addEventListener("click", (e) => { e.stopPropagation(); hold(!still); });
+    lead.addEventListener("click", () => { hold(true); following(); });
+    // Quick taps would mark the words that are not to be seen.
+    lead.addEventListener("mousedown", (e) => { if (e.detail > 1) e.preventDefault(); });
+    lead.addEventListener("pointerenter", (e) => { over = e.pointerType === "mouse"; });
+    lead.addEventListener("pointerleave", () => { over = false; });
+    if ("IntersectionObserver" in window) new IntersectionObserver((entries) => { inView = entries[entries.length - 1].isIntersecting; }).observe(lead);
+    // Whoever comes back to the tab, or looks at it for the first time, gets the full time to read.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) wait(at ? 4500 : 6500); });
+    wait(6500);
   }
 
   // Services: a link to #name opens that offer's row, and every row is open
@@ -150,7 +226,7 @@
     label.textContent = open ? "Close" : "Menu";
     document.documentElement.classList.toggle("menu-open", open);
     if (open) panel.querySelector("a").focus({ preventScroll: true });
-    else if (returnFocus) toggle.focus();
+    else if (returnFocus) toggle.focus({ preventScroll: true });
   };
 
   toggle.addEventListener("click", () => setOpen(!isOpen(), false));
