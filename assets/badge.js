@@ -1,6 +1,6 @@
 // The badges in the homepage's first screen: a bunch on one swivel hook. Pulled, they swing; flicked,
 // the front one spins and shows whichever side comes to rest; a tap or the button turns it over. A tap
-// on another one, on its small mark below or on its sticker brings that one to the front: it swings
+// on another one, on its sticker or on its copy on the table brings that one to the front: it swings
 // out, turns once about itself and lands on top, with its own lanyard on the hook, and the one that was
 // in front slips into its place behind. For visitors who ask for less motion all this happens at once
 // and without a movement. The parts and their places are explained in badge.css.
@@ -11,21 +11,22 @@
   const bar = place.querySelector(".badge-bar"), button = bar.querySelector(".badge-flip");
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), rad = Math.PI / 180;
 
-  // One entry a badge. slot is its place in the fan in degrees and depth its place in the pile; fan is
-  // where it is now and to where it is going; spin is its angle about its upright axis, half the same
-  // in half turns, goal where a turn it was asked for ends, lag how much it swings compared with the
-  // lanyard. The v values are speeds.
+  // One entry a badge. slot is its place in the fan in degrees, open the same in the open fan, and depth
+  // its place in the pile; fan is where it is now and to where it is going; spin is its angle about its
+  // upright axis, half the same in half turns, goal where a turn it was asked for ends, lag how much it
+  // swings compared with the lanyard. The v values are speeds.
   const cards = [...bunch.querySelectorAll(".badge")].map((el) => {
-    const id = el.dataset.id, slot = parseFloat(el.style.getPropertyValue("--fan"));
+    const id = el.dataset.id, [slot, open, depth] = ["--fan", "--open", "--depth"].map((v) => parseFloat(el.style.getPropertyValue(v)) || 0);
     return {
-      el, id, slot, depth: Number(el.style.getPropertyValue("--depth")), turner: el.querySelector(".badge-turn"), faces: el.querySelectorAll(".badge-face"),
-      mark: bar.querySelector(`[data-pick="${id}"]`), fan: slot, vFan: 0, to: slot, spin: 0, vSpin: 0, half: 0, goal: null, lag: 1,
+      el, id, slot, open, depth, turner: el.querySelector(".badge-turn"), faces: el.querySelectorAll(".badge-face"),
+      fan: slot, vFan: 0, to: slot, spin: 0, vSpin: 0, half: 0, goal: null, lag: 1,
     };
   });
   const own = cards[0];
   // The one in front; while another one comes to the front { card, from, over, then, next }; and how far
-  // the fan is open: a mouse opens it a little.
-  let top = own, swap = null, wide = 1;
+  // the fan is open, from 0 to 1: a mouse opens it.
+  let top = own, swap = null, wide = 0;
+  const seat = (c) => (wide ? c.open * wide : c.slot);
   // Degrees and pixels: turn is the lanyard's angle, tilt how far the cards lag behind it, pull how far
   // it is drawn down.
   let turn = 0, vTurn = 0, tilt = 0, vTilt = 0, pull = 0, vPull = 0, held = null, frame = 0, last = 0;
@@ -42,7 +43,6 @@
       const isTop = c === top;
       c.el.style.setProperty("--depth", isTop ? 10 : c.depth);
       c.el.classList.toggle("is-top", isTop);
-      c.mark.setAttribute("aria-pressed", String(isTop));
       c.faces[0].inert = !isTop || isBack;
       c.faces[1].inert = !isTop || !isBack;
     }
@@ -54,6 +54,8 @@
     for (const c of cards) {
       c.el.style.rotate = `${(2 + c.fan + soft(tilt, 14) * c.lag).toFixed(3)}deg`;
       c.turner.style.transform = `rotateY(${c.spin.toFixed(2)}deg)`;
+      // The back of one that hangs still behind the others is not painted: there are many.
+      c.el.classList.toggle("is-turning", c.spin % 360 !== 0);
       for (const face of c.faces) face.style.setProperty("--light", Math.sin((c.spin - nearest(c.spin)) * rad).toFixed(3));
     }
     // The goat comes up behind his own badge when the back hangs nearly still, and ducks when it turns away.
@@ -69,20 +71,23 @@
   // The coming badge is edge-on and cannot be seen: now it is the one in front, on its own lanyard.
   const over = () => {
     const { card } = swap;
-    Object.assign(swap, { over: true, left: top, slot: card.slot, depth: card.depth });
+    Object.assign(swap, { over: true, left: top, slot: card.slot, open: card.open, depth: card.depth });
     top.depth = 9;
-    Object.assign(card, { half: Math.round(card.spin / 180), slot: 0, to: 0 });
+    Object.assign(card, { half: Math.round(card.spin / 180), slot: 0, open: 0, to: 0 });
     top = card;
     hang.dataset.worn = card.id;
     const strap = lanyard.querySelector(`.ln-${card.id}`);
+    lanyard.querySelector(".is-worn").classList.remove("is-worn");
+    strap.classList.add("is-worn");
     lanyard.insertBefore(strap, lanyard.querySelector(".clip"));
     if (!calm.matches) strap.animate([{ opacity: 0 }, { opacity: 1 }], 200);
     pile();
   };
   // It has landed and covers the old one, which shows its front again and slips into the free place.
   const landed = () => {
-    const { left, slot, depth, then, next } = swap;
-    Object.assign(left, { slot, depth, to: slot * wide, spin: 0, vSpin: 0, half: 0, goal: null });
+    const { left, slot, open, depth, then, next } = swap;
+    Object.assign(left, { slot, open, depth, spin: 0, vSpin: 0, half: 0, goal: null });
+    left.to = seat(left);
     swap = null;
     pile();
     for (const c of cards) {
@@ -147,6 +152,12 @@
     }
     if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
   };
+  // The badges of the conferences he went to are not there from the start: the page comes first.
+  const deal = () => {
+    if (hang.classList.contains("is-dealt")) return;
+    hang.classList.add("is-dealt");
+    for (const strap of lanyard.querySelectorAll("[data-href]")) strap.setAttribute("href", strap.dataset.href);
+  };
   // The side that is pushed goes away from the visitor. Asked while another badge is on its way to the
   // front, that one turns over when it is there.
   const flip = (way) => {
@@ -157,6 +168,7 @@
     vTurn += way * 5;
   };
   const pick = (card) => {
+    deal();
     if (swap && swap.card === card) { swap.next = null; return; }
     if (card === top && !swap) { flip(1); return; }
     if (calm.matches) {
@@ -175,7 +187,7 @@
     if (swap && swap.over) { Object.assign(swap, { next: card, then: 0 }); return; }
     if (swap) {
       const c = swap.card;
-      c.to = c.slot * wide; swap = null; c.goal = nearest(c.spin / 2) * 2;
+      c.to = seat(c); swap = null; c.goal = nearest(c.spin / 2) * 2;
     }
     if (card === top) return;
     // It comes to the front the next time it is edge-on, and lands with its front showing.
@@ -256,7 +268,56 @@
   // The link on a back opens by a tap meant for it, and never by one that turned the badge or by a pull.
   bunch.addEventListener("click", (e) => { if (e.detail && (!rests() || e.timeStamp - tapped.t < 800 || e.timeStamp - pulledAt < 60)) e.preventDefault(); }, true);
   button.addEventListener("click", () => flip(1));
-  for (const c of cards) c.mark.addEventListener("click", () => pick(c));
+  // All badges: they are dealt onto a table from where the bunch hangs, each as a small copy of its front
+  // above its name, and the one that is chosen comes to the front of the hook.
+  const table = place.querySelector(".table");
+  // The second half of a double click meets what has just come under it: a copy, or a link on the page.
+  // So where one has opened or closed the table, nothing is taken for a moment.
+  let laid = { t: -1000 };
+  const mark = (e) => { if (e.detail) laid = { t: e.timeStamp, x: e.clientX, y: e.clientY }; };
+  for (const type of ["pointerdown", "click"]) addEventListener(type, (e) => {
+    if (e.timeStamp - laid.t > 600 || Math.hypot(e.clientX - laid.x, e.clientY - laid.y) > 24) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+  const lay = (e) => {
+    mark(e);
+    deal();
+    const minis = [...table.querySelectorAll("[data-lay]")].map((part) => {
+      const mini = part.querySelector(".mini"), card = cards.find((c) => c.id === part.dataset.lay);
+      part.setAttribute("aria-current", String(card === wanted()));
+      if (!mini.firstChild) {
+        // With the badge's own classes: its colours and places in badge.css count for the copy as well.
+        mini.classList.add(...[...card.el.classList].filter((name) => name.startsWith("badge-")));
+        mini.append(card.faces[0].cloneNode(true));
+        mini.firstChild.inert = false;
+        mini.firstChild.removeAttribute("style"); // the light it has while it turns
+      }
+      return mini;
+    });
+    table.showModal();
+    if (calm.matches) return;
+    const from = bunch.getBoundingClientRect();
+    minis.forEach((mini, i) => {
+      const to = mini.getBoundingClientRect();
+      const x = from.left - to.left + (from.width - to.width) / 2, y = from.top - to.top + (from.height - to.height) / 2;
+      const start = `translate(${x}px, ${y}px) rotate(${i % 2 ? -14 : 14}deg) scale(${from.width / to.width})`;
+      mini.animate(
+        [{ transform: start, opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none" }],
+        { duration: 520, delay: i * 28, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)", fill: "backwards" },
+      );
+    });
+  };
+  bar.querySelector(".badge-all").addEventListener("click", lay);
+  table.addEventListener("click", (e) => {
+    const id = e.target.closest("[data-lay]")?.dataset.lay;
+    if (!id && e.target !== table && !e.target.closest(".table-close")) return;
+    mark(e);
+    table.close();
+    if (id && id !== wanted().id) pickById(id);
+    // It is in front already, with its back to the visitor.
+    else if (id && !swap && nearest(top.goal ?? top.spin) % 360) flip(1);
+  });
   // Poked, the goat ducks and comes back.
   let poked = 0;
   for (const part of hang.querySelectorAll(".peek, .peek-paws")) part.addEventListener("click", () => {
@@ -269,10 +330,14 @@
   // behind come out a little further, to be picked.
   let near = false, cued = false;
   const spread = () => {
-    const much = cued ? 1.9 : near ? 1.45 : 1;
+    // Never further than the window: 152 units from the slot to a side of a card, 404 to its foot.
+    const box = place.getBoundingClientRect(), x = box.left + box.width / 2, unit = bunch.offsetWidth / 304;
+    const room = Math.asin(Math.min(0.5, Math.max(0, (Math.min(x, innerWidth - x) - 6) / unit - 148) / 404)) / rad - 2;
+    const share = Math.min(1, room / Math.max(...cards.map((c) => Math.abs(c.open))));
+    const much = (cued || near) && share > 0.4 ? share : 0;
     if (much === wide || calm.matches) return;
     wide = much;
-    for (const c of cards) if (c !== top && !(swap && (swap.card === c || swap.left === c))) c.to = c.slot * wide;
+    for (const c of cards) if (c !== top && !(swap && (swap.card === c || swap.left === c))) c.to = seat(c);
     loosen();
   };
   // The same while the sentence beside them is about conferences (site.js).
@@ -295,4 +360,6 @@
     spread();
   });
   place.classList.add("can-pull");
+  if (document.readyState === "complete") deal();
+  else addEventListener("load", () => setTimeout(deal, 200), { once: true });
 })();

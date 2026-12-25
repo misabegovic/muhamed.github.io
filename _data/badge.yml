@@ -1,18 +1,35 @@
 # What is printed on the badges in the homepage's first screen (_includes/badges.html).
-# Facts and words as in the homepage's community section and on the About page;
-# the two he attended are in the post From zero to one.
+# Facts and words as in the homepage's community section and on the About page.
 # Each event's own artwork is in images/badge/, its colours are in assets/badge.css,
 # both under its id.
 
-# One badge each, behind his own.
+# One badge each behind his own, and a big sticker on the back of his.
 organised:
   - { id: euruko, name: EuRuKo, year: 2024, place: Sarajevo, role: Organised, url: "https://2024.euruko.org" }
   - { id: rubyconf, name: RubyConf Austria, year: 2026, place: Vienna, role: Founded and organised, url: "https://www.rubyconf.at/" }
   - { id: goatconf, name: GoatConf, year: 2027, place: Tuzla, role: Founding and organising, url: "https://goatconf.com/" }
 
-# Stickers on the back of his own badge, beside those of the three above. A new
-# one needs a line here, its sticker in _includes/badges.html and its place on
-# the card in assets/badge.css.
+# One badge each behind those, and a small sticker, for the ones he went to, in the order they took
+# place. Each is drawn after the real one where there was one.
+# planned: he is going there. The badge says See you there, on the front as part of the picture, and
+#   has no sticker yet. Once he has been: take it off, draw the front anew, add the sticker.
+# typed: his name was printed on the real badge, so it is part of the picture. On the others it is
+#   written with a pen.
+# back: the picture at the foot of the back, where it is not <id>-back.svg.
+# A new one needs a line here, its pictures in images/badge/ (<id>-front.svg, -back.svg, -lanyard.svg
+# and -sticker.svg), its colours and places in assets/badge.css, those of the sticker too, and an angle
+# in badges.html.
+# fls: the year is left open. The front is drawn after the card of 2021; in 2022 to 2024 there were
+#   wristbands.
 attended:
-  - { id: euruko-2023, name: EuRuKo, year: 2023, place: Vilnius }
+  - { id: euruko-2023, name: EuRuKo, year: 2023, place: Vilnius, url: "https://2023.euruko.org" }
+  - { id: rubyday-2024, name: rubyday, year: 2024, place: Verona, url: "https://2024.rubyday.it", typed: true }
+  - { id: fls, name: Futures Leaders Summit, place: Bosnia and Herzegovina, url: "https://fls.ba" }
+  - { id: euruko-2025, name: EuRuKo, year: 2025, place: Viana do Castelo, url: "https://2025.euruko.org" }
+  - { id: euruko-2026, name: EuRuKo, year: 2026, place: Brno, url: "https://2026.euruko.org", typed: true }
+  - { id: wroclove-2027, name: wroclove.rb, year: 2027, place: Wrocław, url: "https://wrocloverb.com", planned: true, back: front.svg }
+  - { id: euruko-2027, name: EuRuKo, year: 2027, place: Modena, url: "https://2027.euruko.org", planned: true }
+
+# Only a sticker on the back of his own badge.
+meetups:
   - { id: viennarb, name: Vienna.rb, place: Vienna }
