@@ -181,11 +181,10 @@ p.back-row span { text-align: right; }
 .sticker-euruko .cut { left: calc(11 * var(--u)); top: 0; width: calc(118 * var(--u)); }
 .sticker-euruko .tag { inset: auto 0 0; height: calc(52 * var(--u)); background: linear-gradient(rgb(10 38 46 / 0.86), rgb(10 38 46 / 0.86)), url(../images/badge/euruko-milje-tile.svg) 50% 50% / calc(24 * var(--u)), #0a262e; color: #fff; rotate: 2deg; }
 .sticker-euruko .tag img { width: calc(92 * var(--u)); }
-.sticker-rubyconf { left: calc(164 * var(--u)); top: calc(50 * var(--u)); width: calc(124 * var(--u)); height: calc(166 * var(--u)); rotate: 5deg; }
-.sticker-rubyconf .cut { left: calc(12 * var(--u)); top: 0; width: calc(104 * var(--u)); }
-.sticker-rubyconf .tag { left: calc(4 * var(--u)); bottom: 0; width: calc(106 * var(--u)); height: calc(60 * var(--u)); background: #151515; color: #fff; rotate: -8deg; }
-/* Only the words of the logo (its svgView in the markup): the box has their shape, or a piece of the piano shows beside them. */
-.sticker-rubyconf .tag img { width: calc(57 * var(--u)); height: calc(23.75 * var(--u)); }
+/* One piece, like the logo of the conference: its piano and its words on their own black, cut along the piano. It hangs level, as do the labels of the two others. */
+.sticker-rubyconf { left: calc(177 * var(--u)); top: calc(35 * var(--u)); width: calc(104 * var(--u)); height: calc(175 * var(--u)); rotate: -2deg; }
+.sticker-rubyconf .cut { inset: 0; width: 100%; }
+.sticker-rubyconf .tag { inset: auto 0 calc(11.3 * var(--u)); border: 0; color: #fff; font-size: calc(13.5 * var(--u)); }
 .sticker-goatconf { left: calc(151 * var(--u)); top: calc(228 * var(--u)); width: calc(136 * var(--u)); height: calc(142 * var(--u)); rotate: -3deg; }
 .sticker-goatconf .cut { left: calc(10 * var(--u)); top: 0; width: calc(116 * var(--u)); padding: calc(4 * var(--u)); border-radius: 50%; background: #fff; }
 .sticker-goatconf .tag { inset: auto 0 0; height: calc(47 * var(--u)); background: #ffd400; color: #0b3d91; rotate: 1deg; }

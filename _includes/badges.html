@@ -34,7 +34,7 @@ The right side of the first screen: his conference badges, all on one hook (owne
               <li><span class="sticker sticker-{{ e.id }}" data-pick="{{ e.id }}" aria-hidden="true">
                 {%- case e.id -%}
                 {%- when "euruko" -%}<img class="cut" fetchpriority="low" src="{{ art }}/euruko-coffee-goat-sticker.webp" alt="" width="320" height="410" draggable="false"><span class="tag"><img fetchpriority="low" src="{{ art }}/euruko-word-white.svg" alt="" width="166" height="41" draggable="false">{{ e.place }} {{ e.year }}</span>
-                {%- when "rubyconf" -%}<img class="cut" fetchpriority="low" src="{{ art }}/rubyconf-piano-sticker.webp" alt="" width="286" height="325" draggable="false"><span class="tag"><img fetchpriority="low" src="{{ art }}/rubyconf-word-white.svg#svgView(viewBox(68,4,144,60))" alt="" width="144" height="60" draggable="false">{{ e.place }} {{ e.year }}</span>
+                {%- when "rubyconf" -%}<img class="cut" fetchpriority="low" src="{{ art }}/rubyconf-piano-sticker.svg" alt="" width="104" height="175" draggable="false"><span class="tag">{{ e.place }} {{ e.year }}</span>
                 {%- when "goatconf" -%}<img class="cut" fetchpriority="low" src="{{ art }}/goatconf-coin.svg" alt="" width="300" height="300" draggable="false"><span class="tag"><img fetchpriority="low" src="{{ art }}/goatconf-word.svg" alt="" width="552" height="124" draggable="false">{{ e.place }} {{ e.year }}</span>
                 {%- endcase -%}
               </span><p class="sticker-note"><b>{{ e.name }} {{ e.year }}</b> {{ e.role }} in {{ e.place }}</p></li>
