@@ -123,6 +123,7 @@ a.back-row:hover span { text-decoration-color: currentColor; }
   a.back-row { min-height: 2.75rem; }
   .badge-euruko .back-art { width: calc(114 * var(--u)); }
   .back-logo { height: 2.75rem; }
+  .back-logo:focus-visible { outline-offset: -7px; }
 }
 
 /* The back of his own: a plain card with the stickers of the conferences, each
@@ -222,8 +223,10 @@ html:not(.js) .badge-bar { display: none; }
 /* A finger's width on phones; where there is a mouse, and where the row would not fit, a little less. */
 @media (pointer: fine), (max-width: 21.99em), (min-width: 47.5em) { .badge-bar { column-gap: 1.2rem; } .badge-mark { width: 2.2rem; margin-inline: -0.6rem; } }
 
-/* A finger still scrolls and zooms the page from here. */
-.can-pull .badge { cursor: grab; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* A finger still scrolls and zooms the page from here. The browser's own flash on a tap would
+   cover the whole bunch: the movement is the answer, and only a link lights up a little. */
+.can-pull .badge { cursor: grab; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.can-pull .badge a { -webkit-tap-highlight-color: rgb(255 255 255 / 0.3); }
 .can-pull .badge:active { cursor: grabbing; }
 .can-pull :is(.badge:not(.is-top), [data-pick]) { cursor: pointer; }
 
@@ -294,4 +297,7 @@ html:not(.js) .badge-bar { display: none; }
   .badge-turn { transform: none !important; }
   .badge-back, .badge-bar, .peek, .peek-paws { display: none; }
   .badge-face, .hand i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* His name as a picture: some PDF viewers show a masked box as a solid bar. */
+  .hand i { background: url(../images/badge/hand-muhamed.svg) 0 0 / 100% 100% no-repeat; -webkit-mask: none; mask: none; }
+  .hand i + i { background-image: url(../images/badge/hand-isabegovic.svg); -webkit-mask-image: none; mask-image: none; }
 }
