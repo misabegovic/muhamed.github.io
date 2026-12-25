@@ -1,8 +1,9 @@
 /* The badges in the homepage's first screen: all his conference badges on one
    hook (owner, 2026-12-24). His own hangs in front, white and calm; of the
-   three conferences he organises only slim edges show behind it, and their
-   colours come forward when somebody picks one. Loaded on the homepage only,
-   after site.css. The markup is _includes/badges.html, the movement badge.js.
+   three conferences he organises only slim edges show behind it, the ones he
+   went to are tucked in behind those, and their colours come forward when
+   somebody picks one. Loaded on the homepage only, after site.css. The markup
+   is _includes/badges.html, the movement badge.js.
 
    .hang is the lanyard with all that hangs on it, and turns about a point
    above the page. .badge is one card: it fans out (--fan) and swings about its
@@ -42,11 +43,16 @@
   color: #141414;
   font-size: calc(16 * var(--u));
   line-height: 1.25;
+  /* One layer with all that is printed on it: in Firefox and Safari a part with a z-index would else leave
+     its side, and show through on the other one. */
+  isolation: isolate;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 .badge:not(.is-top) .badge-face { box-shadow: 0 0 0 1px rgb(20 18 14 / 0.14), 0 4px 10px -3px rgb(40 36 28 / 0.28); }
 .badge-back { transform: rotateY(180deg); }
+/* What cannot be seen is not painted either: there are many. */
+.badge:not(.is-top, .is-turning) .badge-back { visibility: hidden; }
 /* Light slides over the plastic while a card turns: --light runs from -1 to 1. */
 .badge-face::after { content: ""; position: absolute; z-index: 3; inset: -20%; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.5) 49%, rgb(255 255 255 / 0.12) 55%, transparent 62%); translate: calc(var(--light) * 130% - 75%) 0; opacity: calc(min(1, 6 * max(var(--light), -1 * var(--light)))); }
 .badge-slot { position: absolute; top: calc(17 * var(--u)); left: calc(50% - 30 * var(--u)); width: calc(60 * var(--u)); height: calc(13 * var(--u)); border-radius: 99px; background: #f0f0ee; box-shadow: inset 0 0 0 1px rgb(40 36 28 / 0.12), inset 0 2px 3px rgb(40 36 28 / 0.16); }
@@ -105,17 +111,20 @@
 .badge-goatconf .badge-foot { margin-top: calc(5 * var(--u)); }
 @keyframes goat-wink { 0%, 100% { opacity: 1; } }
 
-/* The backs of the other two: the event, his part in it, and the way there. */
+/* The backs of all the others: the event, his part in it, the way there, and a picture at the foot. */
 .badge:not(.badge-own) .badge-back { align-items: stretch; }
 .back-title { margin-bottom: calc(14 * var(--u)); font-size: calc(31 * var(--u)); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
 .back-title span { display: block; font-weight: 400; }
-.back-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; min-height: calc(41 * var(--u)); border-top: 1px solid rgb(255 255 255 / 0.22); text-decoration: none; white-space: nowrap; }
-a.back-row { border-bottom: 1px solid rgb(255 255 255 / 0.22); font-weight: 750; }
-a.back-row span { text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); text-decoration-thickness: 1.5px; }
+.back-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; min-height: calc(41 * var(--u)); border-top: 1px solid rgb(255 255 255 / 0.22); border-color: color-mix(in srgb, currentColor 22%, transparent); text-decoration: none; white-space: nowrap; }
+a.back-row { border-bottom: 1px solid rgb(255 255 255 / 0.22); border-color: color-mix(in srgb, currentColor 22%, transparent); font-weight: 750; }
+a.back-row span { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-decoration-thickness: 1.5px; }
 a.back-row:hover span { text-decoration-color: currentColor; }
-.badge:not(.badge-own) .badge-back :focus-visible { outline-color: var(--yellow); }
+.badge:not(.badge-own) .badge-back :focus-visible { outline-color: currentColor; }
 /* Behind the words, which may need more room with the reader's own text spacing. */
+p.back-row { white-space: normal; }
+p.back-row span { text-align: right; }
 .back-art { position: absolute; z-index: -1; left: 50%; translate: -50% 0; }
+:is(.badge-goatconf, .badge-euruko-2023, .badge-fls, .badge-wroclove-2027) .back-row { background: inherit; }
 .badge-euruko .back-art { width: calc(130 * var(--u)); bottom: calc(19 * var(--u)); }
 .badge-goatconf .back-art { width: calc(226 * var(--u)); bottom: calc(-46 * var(--u)); }
 /* The links are a finger's width high on touch screens, and the picture gives way a little. */
@@ -126,9 +135,43 @@ a.back-row:hover span { text-decoration-color: currentColor; }
   .back-logo:focus-visible { outline-offset: -7px; }
 }
 
+/* The ones he went to, drawn after the real ones: one picture a side, and his name written where there was a
+   field for it. The rules here are the paper, the ink, the place of his name and that of the picture on the
+   back. They come once the page is there (is-dealt), and stay tucked in behind the others until the fan opens. */
+.hang:not(.is-dealt) .badge-at { display: none; }
+.badge-at .badge-slot { z-index: 1; }
+.badge-at .badge-front .hand { position: absolute; z-index: 1; inset-inline: 0; }
+.badge-euruko-2023 .badge-front { background: #53b876; }
+.badge-euruko-2023 .badge-front .hand { --s: 0.0505; top: calc(203 * var(--u)); rotate: -2deg; }
+.badge-euruko-2023 .badge-back { background: #0b0b0b; color: #d9d9d9; }
+.badge-euruko-2023 .back-art { width: calc(196 * var(--u)); bottom: calc(2 * var(--u)); }
+.badge-rubyday-2024 .badge-face { background: #5d4e9b; color: #fff; }
+.badge-rubyday-2024 .back-art { width: calc(176 * var(--u)); bottom: calc(8 * var(--u)); }
+.badge-fls .badge-front { background: #fcfcfa; }
+.badge-fls .badge-front .hand { --s: 0.058; top: calc(134 * var(--u)); rotate: -2.5deg; }
+.badge-fls .badge-back { background: #0d0d10; color: #fff; }
+.badge-fls .back-art { width: calc(126 * var(--u)); bottom: calc(22 * var(--u)); }
+.badge-euruko-2025 .badge-face { background: #d3112f; color: #fff; }
+.badge-euruko-2025 .badge-front { background: linear-gradient(#d3112f 81.8%, #f6f6f2 0); }
+/* In one line, in the first row of the form. */
+.badge-euruko-2025 .badge-front .hand { --s: 0.0208; display: flex; gap: calc(9 * var(--u)); inset-inline: calc(96 * var(--u)) 0; top: calc(237.5 * var(--u)); color: #26262c; rotate: -1deg; }
+.badge-euruko-2025 .badge-front .hand i + i { margin-top: 0; }
+.badge-euruko-2025 .back-art { width: calc(304 * var(--u)); bottom: 0; }
+.badge-euruko-2026 .badge-front { background: #fdfdfb; }
+.badge-euruko-2026 .badge-back { background: #1a1916; color: #fff; }
+.badge-euruko-2026 .back-art { width: calc(264 * var(--u)); bottom: calc(26 * var(--u)); }
+.badge-wroclove-2027 .badge-face { background: #fff; color: #1a1919; }
+.badge-wroclove-2027 .badge-front .hand { --s: 0.052; top: calc(233 * var(--u)); rotate: -1.5deg; }
+/* The drawing on the front once more, larger: the towers stand at the foot of the card, the rest is below its edge. */
+.badge-wroclove-2027 .back-art { width: calc(453 * var(--u)); max-width: none; left: calc(-149 * var(--u)); bottom: calc(-414 * var(--u)); translate: none; }
+.badge-euruko-2027 .badge-face { background: #efe3da; color: #2b1e1a; }
+.badge-euruko-2027 .badge-front .hand { --s: 0.0415; top: calc(233 * var(--u)); color: #2b1e1a; rotate: -1.5deg; }
+.badge-euruko-2027 .back-art { width: calc(250 * var(--u)); bottom: calc(-70 * var(--u)); }
+
 /* The back of his own: a plain card with the stickers of the conferences, each
-   at its place and at its own small angle. A new one needs a rule with left,
-   top, width, height and rotate. On a layer of its own they stay sharp once
+   at its place and at its own small angle: big ones for those he organised,
+   small ones for those he went to. A new one needs a rule with left, top,
+   width, height and rotate. On a layer of its own they stay sharp once
    the card has turned. */
 .badge-own .badge-back { will-change: transform; background: #f6f4ef; }
 .sticker { position: absolute; filter: drop-shadow(0 0.5px 0.5px rgb(40 36 28 / 0.35)) drop-shadow(0 1.5px 2px rgb(40 36 28 / 0.16)); transform-origin: 50% 90%; }
@@ -147,11 +190,14 @@ a.back-row:hover span { text-decoration-color: currentColor; }
 .sticker-goatconf .cut { left: calc(10 * var(--u)); top: 0; width: calc(116 * var(--u)); padding: calc(4 * var(--u)); border-radius: 50%; background: #fff; }
 .sticker-goatconf .tag { inset: auto 0 0; height: calc(47 * var(--u)); background: #ffd400; color: #0b3d91; rotate: 1deg; }
 .sticker-goatconf .tag img { width: calc(86 * var(--u)); }
-.sticker-euruko-2023 { left: calc(44 * var(--u)); top: calc(222 * var(--u)); width: calc(80 * var(--u)); height: calc(96 * var(--u)); rotate: 6deg; }
-.sticker-euruko-2023 .cut { inset: 0; width: 100%; }
+.sticker-small .cut { inset: 0; width: 100%; }
+.sticker-euruko-2025 { left: calc(17 * var(--u)); top: calc(222 * var(--u)); width: calc(46 * var(--u)); height: calc(59 * var(--u)); rotate: -7deg; z-index: 1; }
+.sticker-euruko-2023 { left: calc(63 * var(--u)); top: calc(219 * var(--u)); width: calc(52 * var(--u)); height: calc(52 * var(--u)); rotate: 5deg; }
+.sticker-fls { left: calc(114 * var(--u)); top: calc(222 * var(--u)); width: calc(38 * var(--u)); height: calc(42 * var(--u)); rotate: 9deg; }
+.sticker-rubyday-2024 { left: calc(12 * var(--u)); top: calc(285 * var(--u)); width: calc(64 * var(--u)); height: calc(37 * var(--u)); rotate: 3deg; }
+.sticker-euruko-2026 { left: calc(79 * var(--u)); top: calc(280 * var(--u)); width: calc(77 * var(--u)); height: calc(24.4 * var(--u)); rotate: -5deg; }
 .sticker-viennarb { left: calc(14 * var(--u)); top: calc(327 * var(--u)); width: calc(126 * var(--u)); height: calc(42 * var(--u)); rotate: 1deg; }
-.sticker-viennarb .cut { inset: 0; width: 100%; }
-/* The note at the foot of the card says which of them he organises and which he attended, and what the sticker under the mouse is. */
+/* The note at the foot of the card says what big and small stand for, and what the sticker under the mouse is. */
 .back-note, .sticker-note { position: absolute; left: calc(20 * var(--u)); bottom: calc(18 * var(--u)); font-size: max(calc(12 * var(--u)), 0.6875rem); line-height: 1.4; color: #55534d; white-space: nowrap; pointer-events: none; }
 .back-note b, .sticker-note b { color: #141414; }
 .sticker-note b { display: block; }
@@ -181,7 +227,7 @@ a.back-row:hover span { text-decoration-color: currentColor; }
    and the one on the hook goes with the badge in front. */
 .lanyard { position: absolute; top: calc(var(--drop) - 294 * var(--u)); left: calc(72 * var(--u)); width: calc(160 * var(--u)); height: calc(330 * var(--u)); overflow: visible; pointer-events: none; }
 .ln { visibility: hidden; transition: visibility 0s 0.2s; }
-.hang[data-worn="own"] .ln-own, .hang[data-worn="euruko"] .ln-euruko, .hang[data-worn="rubyconf"] .ln-rubyconf, .hang[data-worn="goatconf"] .ln-goatconf { visibility: visible; transition: none; }
+.ln.is-worn { visibility: visible; transition: none; }
 .strap { fill: none; stroke: var(--yellow); }
 .strap-ribbon { stroke-width: 27; }
 .strap-stitch { stroke-width: 22; stroke: #b98f00; stroke-dasharray: 2.6 1.8; }
@@ -200,33 +246,48 @@ a.back-row:hover span { text-decoration-color: currentColor; }
 .clip-plate { fill: url(#lanyard-plate); stroke: #a3a39d; stroke-width: 0.75; }
 .hang[data-worn="euruko"] .clip-plate { fill: #b9282d; stroke: #7e161b; }
 
-/* Under the bunch: a small badge for each, and the button that turns the one in
-   front over. They appear with the script, and their room is kept until then.
-   In the markup they come before the badges, so what they bring up is the next
-   thing a keyboard or a screen reader gets to. Each mark is a finger wide and
-   overlaps the gap, so every line is centred by what one sees. */
-.badge-bar { position: relative; z-index: 2; order: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 1.75rem; margin-top: calc(14 * var(--u)); visibility: hidden; }
+/* Under the bunch: the button that lays all of them out, and the one that turns the one in front over.
+   They appear with the script, and their room is kept until then. In the markup they come before the
+   badges, so what they bring up is the next thing a keyboard or a screen reader gets to. */
+.badge-bar { position: relative; z-index: 2; order: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: calc(14 * var(--u)); visibility: hidden; }
 .can-pull .badge-bar { visibility: visible; }
 html:not(.js) .badge-bar { display: none; }
-.badge-mark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-inline: -0.875rem; padding: 0; border: 0; background: none; cursor: pointer; }
-.badge-mark span { position: relative; width: 1rem; height: 1.375rem; border-radius: 3px; background: var(--c); box-shadow: 0 0 0 1px var(--edge, transparent); outline: 1.5px solid transparent; outline-offset: 2.5px; transition: translate 0.2s ease-out, outline-color 0.2s ease-out; }
-.badge-mark span::before { content: ""; position: absolute; top: 3px; left: 5px; right: 5px; height: 2px; border-radius: 2px; background: var(--hole, rgb(255 255 255 / 0.75)); }
-.badge-mark:hover span { translate: 0 -2px; }
-.badge-mark[aria-pressed="true"] span { outline-color: var(--ink); }
-.badge-mark[data-pick="own"] { --c: #fff; --edge: #85857f; --hole: #a9a9a3; }
-.badge-mark[data-pick="euruko"] { --c: #143e49; }
-.badge-mark[data-pick="rubyconf"] { --c: #8f1a20; }
-.badge-mark[data-pick="goatconf"] { --c: #0b3d91; --hole: #ffd400; }
-.badge-flip { display: flex; align-items: center; gap: 0.4rem; height: 2.75rem; padding: 0 0.95rem 0 0.75rem; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: 600 0.9375rem/1 var(--font); white-space: nowrap; cursor: pointer; }
-.badge-flip svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.badge-flip:hover { border-color: currentColor; }
-/* A finger's width on phones; where there is a mouse, and where the row would not fit, a little less. */
-@media (pointer: fine), (max-width: 21.99em), (min-width: 47.5em) { .badge-bar { column-gap: 1.2rem; } .badge-mark { width: 2.2rem; margin-inline: -0.6rem; } }
+.badge-bar button { display: flex; align-items: center; gap: 0.4rem; height: 2.75rem; padding: 0 0.95rem 0 0.75rem; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: 600 0.9375rem/1 var(--font); white-space: nowrap; cursor: pointer; }
+.badge-bar svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.badge-bar button:hover { border-color: currentColor; }
+
+/* The table: every badge as a small copy of its front, with its name. One unit (--u) is smaller here, so
+   the rules above draw the copies as well. Three in a row on a phone, two with very large text, six from a
+   tablet up. */
+.table { --cols: 3; --gap: 0.9rem; --wide: min(100vw - 2.5rem, 62rem); width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 1rem 0 1.5rem; border: 0; background: var(--paper); color: var(--ink); overflow: hidden auto; overscroll-behavior: contain; }
+.table:not([open]) { display: none; }
+.table[open] { display: grid; grid-template-columns: var(--wide); align-content: safe center; justify-content: center; }
+.table::backdrop { background: none; }
+html:has(.table[open]) { overflow: hidden; }
+.table-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.table-head h2 { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+.table-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.7rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.table-close:focus-visible { outline-offset: -3px; border-radius: 50%; }
+.table-close svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.table-groups { --row: 1.4rem; --u: calc((var(--wide) - (var(--cols) - 1) * var(--gap)) / var(--cols) / 304); display: flex; flex-wrap: wrap; gap: var(--row) var(--gap); width: var(--wide); }
+.table h3 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 700; line-height: 1.2; }
+.table ul { display: flex; flex-wrap: wrap; gap: 1rem var(--gap); margin: 0; padding: 0; list-style: none; }
+.table [data-lay] { display: block; width: calc(304 * var(--u)); overflow-wrap: anywhere; align-self: start; padding: 0; border: 0; border-radius: calc(18 * var(--u)); background: none; color: var(--ink-3); font: 400 0.8125rem/1.3 var(--font); text-align: left; cursor: pointer; }
+.table [data-lay] b { display: block; color: var(--ink); font-weight: 650; }
+.table .mini { --light: 0; animation: none; position: relative; display: block; height: calc(428 * var(--u)); margin-bottom: 0.55rem; }
+.mini .badge-face { box-shadow: 0 0 0 1px rgb(40 36 28 / 0.12), 0 6px 14px -6px rgb(40 36 28 / 0.35); pointer-events: none; }
+@media (max-width: 19em) { .table { --cols: 2; } }
+@media (hover: hover) { .table [data-lay]:hover .mini { translate: 0 -4px; rotate: -1.5deg; } }
+@media (min-width: 47.5em) {
+  .table { --cols: 6; --gap: 1.5rem; }
+  .table-groups { --row: 1.75rem; }
+  .table [data-lay] { font-size: 0.875rem; }
+}
 
 /* A finger still scrolls and zooms the page from here. The browser's own flash on a tap would
    cover the whole bunch: the movement is the answer, and only a link lights up a little. */
 .can-pull .badge { cursor: grab; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-.can-pull .badge a { -webkit-tap-highlight-color: rgb(255 255 255 / 0.3); }
+.can-pull .badge a { -webkit-tap-highlight-color: rgb(128 128 128 / 0.35); }
 .can-pull .badge:active { cursor: grabbing; }
 .can-pull :is(.badge:not(.is-top), [data-pick]) { cursor: pointer; }
 
@@ -245,6 +306,7 @@ html:not(.js) .badge-bar { display: none; }
   .badge-own .badge-turn { animation: turn-in 2.2s cubic-bezier(0.45, 0, 0.4, 1) 0.3s both; }
   .hang.is-loose, .is-loose :is(.badge, .badge-turn) { animation: none; }
   .is-top.has-landed .goat-wink { animation: goat-wink 0.32s step-end 0.7s; }
+  .mini { transition: translate 0.2s ease-out, rotate 0.2s ease-out; }
   .sticker { transition: rotate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), filter 0.25s; }
   .peek-head { transition: transform 0.16s ease-in; }
   .peek-paws { transition: transform 0.1s ease-in 0.06s; }
@@ -258,9 +320,9 @@ html:not(.js) .badge-bar { display: none; }
    lettering. The steps are those of the hero in site.css. */
 @media (min-width: 47.5em) {
   .hero { --u: calc(0.0204rem + 0.0515vw); --drop: calc(108 * var(--u)); --cast: 0 36px 56px -24px; }
-  /* As wide as a card: the row of marks may stick out on both sides. */
+  /* As wide as a card: the two buttons may stick out on both sides. */
   .bunch { order: 0; justify-self: end; grid-template-columns: calc(304 * var(--u)); margin-right: 1.75rem; }
-  .badge-bar { flex-wrap: nowrap; }
+  .badge-bar { width: max-content; }
   .strap text { display: inline; }
 }
 @media (min-width: 75em) {
@@ -270,32 +332,32 @@ html:not(.js) .badge-bar { display: none; }
 /* Tall windows: a longer lanyard. */
 @media (min-width: 75em) and (min-height: 62.5em) { .hero { --drop: calc(152 * var(--u)); } }
 
-/* Dark scheme: the white card stays a white card, a little toned down; the
-   cards behind get an edge, or the dark one would be lost on the page. */
+/* Dark scheme: a white card stays a white card, a little toned down; the
+   cards behind and the ones he went to get an edge, or a black one would be
+   lost on the page. The black lanyards have theirs in the picture. */
 @media screen {
   :where([data-scheme="dark"]) .badge-own .badge-front { background: #f1f0ec; }
   :where([data-scheme="dark"]) .badge-own .badge-back { background: #eceae4; }
   :where([data-scheme="dark"]) .badge-face { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), var(--cast) rgb(0 0 0 / 0.7); }
   :where([data-scheme="dark"]) .badge:not(.is-top) .badge-face { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.17), 0 4px 10px -3px rgb(0 0 0 / 0.6); }
-  :where([data-scheme="dark"]) .badge-slot { background: var(--paper); box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.5); }
-  :where([data-scheme="dark"]) .badge-photo { filter: brightness(0.95); }
-  :where([data-scheme="dark"]) .badge-mark[data-pick="euruko"] { --edge: #4c7682; }
-  :where([data-scheme="dark"]) .badge-mark[data-pick="rubyconf"] { --edge: #b5494e; }
-  :where([data-scheme="dark"]) .badge-mark[data-pick="goatconf"] { --edge: #4168b0; }
+  :where([data-scheme="dark"]) :is(.badge-at, .mini) .badge-face { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.17), 0 6px 14px -6px rgb(0 0 0 / 0.7); }
+  :where([data-scheme="dark"]) .badge-slot { background: var(--paper); box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.12); }
+  :where([data-scheme="dark"]) .ln-rubyconf .strap { stroke: #2a2a2f; }
+  :where([data-scheme="dark"]) :is(.badge-photo, .badge-at .print) { filter: brightness(0.95); }
+  :where([data-scheme="dark"]) .badge-wroclove-2027 .badge-face { background: #f1f0ec; }
 }
 
 /* Forced colours: the badges are pictures and keep their own. */
 @media (forced-colors: active) {
-  .badge-face, .badge-mark span { forced-color-adjust: none; }
-  .badge-mark[aria-pressed="true"] span { outline-color: Highlight; }
-  .badge-flip { border-color: ButtonText; }
+  .badge-face { forced-color-adjust: none; }
+  .badge-bar button { border-color: ButtonText; }
 }
 
 /* On paper the badge in front hangs still and shows its front. */
 @media print {
   .hang, .badge, .badge-turn { animation: none !important; }
   .badge-turn { transform: none !important; }
-  .badge-back, .badge-bar, .peek, .peek-paws { display: none; }
+  .badge-back, .badge-bar, .peek, .peek-paws, .table[open] { display: none; }
   .badge-face, .hand i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* His name as a picture: some PDF viewers show a masked box as a solid bar. */
   .hand i { background: url(../images/badge/hand-muhamed.svg) 0 0 / 100% 100% no-repeat; -webkit-mask: none; mask: none; }

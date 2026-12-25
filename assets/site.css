@@ -344,7 +344,7 @@ mark {
    changes before anything gets too tight. */
 @media (min-width: 47.5em) {
   .hero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 3.4vw, 3rem); }
-  /* Level with the badges; the small marks under those reach further down. */
+  /* Level with the badges; the buttons under those reach further down. */
   .hero-copy { grid-column: span 2; align-self: end; justify-items: start; margin-top: 0; padding-block: 2.5rem 2.1rem; text-align: left; }
   .hero-title { max-width: 6em; margin-left: -0.04em; font-size: clamp(4.25rem, 7vw, 6.25rem); line-height: 1; letter-spacing: -0.045em; white-space: normal; }
   .hero-lead { margin-top: 1.5rem; }

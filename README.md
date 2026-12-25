@@ -30,7 +30,7 @@ It writes `images/profile.jpg`, the `srcset` WebPs, the favicons and the brand k
 
 ## The first screen of the homepage
 
-The badges in the first screen are HTML: `_includes/badges.html` with `assets/badge.css` and `assets/badge.js`, loaded on the homepage only. Events, years, places and links are in `_data/badge.yml`, each event's own artwork is in `images/badge/`, and `person.role` in `_data/home.yml` is the title on his own badge. For another sticker on its back, add a line under `attended`, a picture in the include and a place in the stylesheet.
+The badges in the first screen are HTML: `_includes/badges.html` with `assets/badge.css` and `assets/badge.js`, loaded on the homepage only. Events, years, places and links are in `_data/badge.yml`, each event's own artwork is in `images/badge/`, and `person.role` in `_data/home.yml` is the title on his own badge. For another conference he went to, add a line under `attended` in that file; the comment there lists what else it needs. For a sticker without a badge, add a line under `meetups`, its picture as `images/badge/<id>-sticker.webp` and its place in `assets/badge.css`.
 
 The sentence beside them changes every few seconds. The first one is `hero.lead` in `_data/home.yml`, the others are `hero.also`; keep each short enough for one line on a phone.
 
